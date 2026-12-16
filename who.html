@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хронограф: тест «Кинопремьера»</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>if(location.search.includes("embed"))document.documentElement.className="embed"</script>
 <style>
 :root{color-scheme:dark;--hd:Oswald,"Arial Narrow",sans-serif;--sf:"Cormorant Garamond",Georgia,serif;--mo:"IBM Plex Mono",monospace;--cr:#f1e6d0;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -79,6 +80,8 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 #lvb{position:absolute;left:70px;right:70px;bottom:12px;gap:24px;display:none}#lvb div{flex:1;height:84px;border:3px solid #6a5c42;border-radius:14px;text-align:center;font:700 34px/1.1 var(--hd);padding-top:10px;cursor:pointer;color:#a89a7c}#lvb small{display:block;font:400 20px var(--mo)}#lvb .a{border-color:#fff;color:#fff;background:#ffffff14}#lvb .lk{opacity:.3;text-decoration:line-through;cursor:default}
 #tmr{position:absolute;left:0;top:0;height:10px;width:100%;z-index:25;display:none}#cast b{font-weight:500}
 #vid{position:absolute;inset:0;z-index:26;background:#000e;display:none;place-items:center}#vid.on{display:grid}#vid video{max-width:92%;max-height:92%}
+.r2{font-size:21px;white-space:nowrap;gap:14px}#lv em{font-size:21px;margin:0 4px;padding:2px 12px}#sc2 i{margin:0 6px 0 16px}
+.embed #wrap{position:fixed;inset:0;width:auto;aspect-ratio:auto}.embed #ctl,.embed #gate{display:none}
 </style>
 <div id="wrap"><div id="stage">
 <div class="bar" id="top"><span>ХРОНОГРАФ</span><span id="ttl"></span><span id="tc">00:00:00</span></div>
@@ -165,5 +168,9 @@ $("#ctl").onclick=e=>{const b=e.target.closest("button");if(b){if(AC)AC.resume()
 document.addEventListener("keydown",e=>{if(["1","2","3"].includes(e.key))bell(+e.key-1)});
 $("#gate").onclick=()=>{ctx().resume();S.hum();try{navigator.wakeLock?.request("screen")}catch{}$("#gate").classList.add("off");sec=1;init()};
 document.querySelectorAll("#ctl [data-a^=b]").forEach((b,i)=>b.textContent="Звонок: "+ST[i][0]);
+const Q=new URLSearchParams(location.search);if(Q.get("scores"))SC=Q.get("scores").split(",").map(Number);
+addEventListener("message",e=>{const c=e.data&&e.data.cmd;if(A[c])A[c]({})});
+const _u=ui;ui=function(){_u();parent.postMessage({t:"scores",s:SC},"*")};
+if(Q.has("embed")){sec=1;init()}
 fit();ui();
 </script>
