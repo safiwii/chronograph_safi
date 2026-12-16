@@ -1,34 +1,97 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Хронограф</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cormorant+Garamond:ital,wght@1,600&family=IBM+Plex+Mono&display=swap">
-<style>
-body{margin:0;min-height:100vh;padding:40px 5vw;color:#f1e6d0;font:18px/1.5 "Cormorant Garamond",Georgia,serif;background:radial-gradient(ellipse at 50% 0,#2a1c10,#0e0a08 70%) fixed}
-h1{margin:0;font:700 clamp(40px,9vw,110px)/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em}
-.s{margin:.2em 0 1.5em;font:italic 600 clamp(20px,3vw,34px) "Cormorant Garamond",Georgia,serif;opacity:.85}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1200px}
-.c{display:block;padding:20px;border:2px solid #5a4a30;border-radius:6px;background:#14100d;color:inherit;text-decoration:none}
-a.c:hover,a.c:focus-visible{border-color:#f1e6d0;outline:none}
-.c small{display:block;font:400 14px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#a89a7c}
-.c b{display:block;font:700 34px/1.2 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em}
-.c span{font-size:16px;opacity:.7}
-.off{opacity:.4}
-.n{max-width:760px;margin-top:2em;font-size:16px;opacity:.7}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хронограф: тест «Кинопремьера»</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>#fw{position:absolute;inset:0;z-index:40;background:#fff;opacity:0;pointer-events:none}#fw.f{animation:fw .35s ease-out}
+@keyframes fw{from{opacity:.95}}
+.img{height:470px;border:10px solid #2b241b;background:radial-gradient(circle at 50% 35%,#9a9a94,#2b2b28);position:relative;overflow:hidden}
+.img::before,.img::after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#0e0a08 0 18px,transparent 18px 38px)}.img::before{top:6px}.img::after{bottom:6px}
+.img svg{position:absolute;inset:0;width:100%;height:100%;fill:#0c0c0b}
+.stk{height:96px;background:repeating-linear-gradient(-55deg,#f1e6d0 0 50px,#111 50px 100px);border:6px solid #f1e6d0;transform-origin:left bottom;transform:rotate(-24deg)}.show .stk{animation:ck .25s ease-in .45s forwards}@keyframes ck{to{transform:none}}
+.cb{background:#000;border:6px solid #f1e6d0;padding:20px 30px 30px;text-align:center}.cb small{display:block;font:400 28px var(--mo);letter-spacing:.3em;color:#a89a7c}.cb b{display:block;white-space:nowrap;font:700 130px/1.1 var(--hd);letter-spacing:.03em}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+:root{color-scheme:dark;--hd:Oswald,"Arial Narrow",sans-serif;--sf:"Cormorant Garamond",Georgia,serif;--mo:"IBM Plex Mono",monospace;--cr:#f1e6d0;box-sizing:border-box}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
+#wrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;width:min(100vw,calc((100vh - 250px)*16/9));aspect-ratio:16/9;margin:0 auto;background:#000;overflow:hidden}#wrap:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;color:var(--cr)}
+#gm{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;opacity:0;background:#000}
+#ov{position:absolute;inset:0;z-index:10;display:none;overflow:hidden}#ov.on{display:block}#ov>div{position:absolute;inset:0}
+.bk{background:#000}
+.sb{background:#0a0807;padding:90px 200px}.sb h2{margin:0 0 50px;font:700 170px/1 var(--hd);letter-spacing:.05em}
+.rw{display:flex;align-items:center;gap:30px;margin:26px 0;font:500 46px var(--mo)}.rw i{width:34px;height:34px}.rw span{width:360px}.rw .br{flex:1;height:30px;background:#ffffff14}.rw u{display:block;height:100%;transition:width 2s cubic-bezier(.2,.8,.2,1)}.rw b{width:110px;text-align:right;font:700 70px var(--hd)}
+.sb p{font:italic 600 60px var(--sf);margin-top:40px}
+.hd svg{width:100%;height:100%;fill:#14100e}.h{transform:translateY(420px);animation:up .5s cubic-bezier(.2,1.3,.4,1) var(--d) forwards}@keyframes up{to{transform:none}}.lit{fill:#f3e7cf;transition:fill .3s}
+.ti small{position:absolute;left:90px;top:80px;font:500 44px var(--mo);letter-spacing:.3em}.ti b{position:absolute;left:80px;bottom:60px;right:60px;font:700 280px/1 var(--hd);animation:sl .45s cubic-bezier(.2,1.4,.4,1) both}@keyframes sl{from{transform:scale(2.2);opacity:0}}
+.ru{background:#0a0807}.it{position:absolute;left:260px;right:260px;top:230px;padding:90px 100px;border:4px double #cfc3a8;text-align:center}.it p{margin:0;font:italic 600 78px/1.25 var(--sf)}.it small{position:absolute;right:30px;bottom:14px;font:400 28px var(--mo);color:#a89a7c}
+.mt{left:510px;top:240px;width:900px;inset:auto!important;position:absolute}.cb small{font:400 28px var(--mo)}
+.fl{background:#0e0a08}#fs{position:absolute;left:70px;top:238px;display:flex;gap:60px;transform-origin:0 0;transition:transform 1s ease-in-out}.fc{width:400px;flex:none}.fc .img svg{position:absolute;inset:0;width:100%;height:100%;fill:#0c0c0b}.fc small{display:block;text-align:center;margin-top:14px;font:500 46px var(--mo);opacity:0;transition:opacity .6s}.cap .fc small{opacity:1}.cap{filter:grayscale(1)}
+.ph{background:#0e0a08;text-align:center;padding-top:330px}.ph small{font:500 40px var(--mo);letter-spacing:.3em;color:#a89a7c}.ph b{display:block;font:700 200px/1.1 var(--hd)}.ph p{font:italic 600 56px var(--sf);opacity:.7}
+#gate{position:absolute;inset:0;z-index:50;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#3a2614,#090605 70%);cursor:pointer;transition:opacity .8s}#gate.off{opacity:0;pointer-events:none}#gate b{display:block;font:700 clamp(30px,7vw,80px) var(--hd);letter-spacing:.15em}#gate span{font:clamp(14px,2vw,22px) var(--mo);letter-spacing:.3em;color:#a89a7c}
+#ctl{padding:10px 14px 30px;max-width:900px;margin:auto}.gr2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.gr2 button{font:inherit;color:inherit;background:#1a130c;border:1px solid #5a4a30;border-radius:10px;padding:.7em .4em;cursor:pointer}.gr2 .pri{background:#d9a92f;color:#14100e;font-weight:700}.gr2 button:active{transform:scale(.96)}#ctl p{font-size:15px;opacity:.8;margin:8px 0}
 </style>
-<h1>ХРОНОГРАФ</h1>
-<p class="s">Тысяча лет за два часа</p>
-<div class="g">
-<a class="c" href="premiere.html"><small>ЗАСТАВКА</small><b>Премьера</b><span>Отсчёт, студии, титры</span></a>
-<a class="c" href="who.html"><small>СЕРИЯ 1 ИЗ 8</small><b>Кто я?</b><span>Готово к проверке</span></a>
-<div class="c off"><small>СЕРИЯ 2 ИЗ 8</small><b>Хронолента</b><span>Скоро</span></div>
-<div class="c off"><small>СЕРИЯ 3 ИЗ 8</small><b>Экспедиция</b><span>Скоро</span></div>
-<div class="c off"><small>СЕРИЯ 4 ИЗ 8</small><b>Кроссворд</b><span>Скоро</span></div>
-<div class="c off"><small>СЕРИЯ 5 ИЗ 8</small><b>Музей под лупой</b><span>Скоро</span></div>
-<div class="c off"><small>СЕРИЯ 6 ИЗ 8</small><b>Детектив</b><span>Скоро</span></div>
-<div class="c off"><small>СЕРИЯ 7 ИЗ 8</small><b>Сообщение из эпохи</b><span>Скоро</span></div>
-<div class="c off"><small>СЕРИЯ 8 ИЗ 8</small><b>Финальная ставка</b><span>Скоро</span></div>
-</div>
-<p class="n">Это рабочее меню для проверки. Позже эта страница станет главным экраном, который сам переключает серии и ведёт общий счёт.</p>
-</html>
+<div id="wrap"><div id="stage"><iframe id="gm" allow="autoplay"></iframe><div id="ov"></div><div id="fw"></div></div>
+<div id="gate"><div><b>ХРОНОГРАФ</b><span>КОСНИСЬ ЭКРАНА, ЧТОБЫ НАЧАТЬ</span></div></div></div>
+<div id="ctl"><p id="st">Нажми на экран выше, чтобы начать.</p>
+<div class="gr2"><button class="pri" data-n="next">Дальше ▶</button><button data-n="rules">Пропустить правила</button><button data-n="mode">Режим: Авто</button><button data-n="snd">Звук: вкл</button><button data-n="fs">На весь экран</button></div>
+<p><b>Управление игрой «Кто я?»</b> (работает, когда на экране серия 1)</p><div class="gr2" id="gc"></div>
+<p>«Дальше ▶» проходит удары перехода: счёт, склейка, титры, правила, хлопушка. В режиме «Авто» они идут сами, правила ждут касания экрана или кнопки. В режиме «Ручной» каждый удар ждёт «Дальше».</p></div>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let K=1,AC,mute=false,tok=0,sel=-1,hum,sec=0;
+const ST=[["Хронисты","#e0513f"],["Летописцы","#3aa7a3"],["Следопыты","#e8b73a"]];
+const CL=["Моя дочь стала королевой Франции.","Я издал первый свод законов своей страны.","Меня называют Мудрым, а мой город — Киев."];
+function fit(){const w=$("#wrap"),W=w.clientWidth,H=w.clientHeight;K=Math.min(W/1920,H/1080);$("#stage").style.transform=`translate(${(W-1920*K)/2}px,${(H-1080*K)/2}px) scale(${K})`}
+new ResizeObserver(fit).observe($("#wrap"));
+const ctx=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
+function tone(f,d,o={}){if(mute)return;const x=ctx(),n=x.currentTime+(o.t||0),s=x.createOscillator(),g=x.createGain();s.type=o.type||"sine";s.frequency.setValueAtTime(f,n);if(o.sl)s.frequency.exponentialRampToValueAtTime(o.sl,n+d);g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(o.v||.3,n+(o.a||.01));g.gain.exponentialRampToValueAtTime(.001,n+d);s.connect(g).connect(x.destination);s.start(n);s.stop(n+d)}
+function noise(d,o={}){if(mute)return;const x=ctx(),n=x.currentTime+(o.t||0),b=x.createBuffer(1,x.sampleRate*d,x.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();s.buffer=b;f.type=o.type||"lowpass";f.frequency.value=o.f||1500;g.gain.setValueAtTime(o.v||.3,n);g.gain.exponentialRampToValueAtTime(.001,n+d);s.connect(f).connect(g).connect(x.destination);s.start(n)}
+const S={beep(){tone(1000,.18,{v:.2,type:"square"})},flash(){noise(.3,{f:3000,v:.3});tone(90,.4,{v:.5,sl:40})},
+note(i){[1,1.5,2].forEach((m,j)=>tone([262,330,392][i]*m,1.3,{type:"sawtooth",v:.07,a:.15,t:j*.02}))},
+boom(){tone(80,1.2,{v:.7,sl:28});noise(.9,{f:300,v:.4})},clap(){noise(.12,{type:"highpass",f:1500,v:.6});tone(120,.2,{v:.5,sl:50})},
+ok(){tone(660,.3,{v:.2});tone(990,.6,{v:.2,t:.12})},bad(){tone(150,.6,{type:"sawtooth",v:.15,sl:80})},tick(){tone(1800,.04,{type:"square",v:.1})},
+hum(){if(hum)return;const x=ctx();hum=x.createGain();hum.gain.value=.02;[50,100].forEach(f=>{const o=x.createOscillator();o.frequency.value=f;o.connect(hum);o.start()});hum.connect(x.destination)}};
+const show=id=>{document.querySelectorAll(".sc").forEach(e=>e.classList.toggle("on",e.id===id))};
+const flash=()=>{const f=$("#fw");f.classList.remove("f");void f.offsetWidth;f.classList.add("f");S.flash()};
+function typeIt(el,t,my){el.textContent="";let i=0;return new Promise(r=>{const iv=setInterval(()=>{if(my!==tok){clearInterval(iv);return r()}el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);r()}},32)})}
+
+if(!window.CONFIG||!CONFIG.series){document.body.innerHTML="<p style='padding:30px'>Не найден config.js с разделом series.</p>";throw 0}
+const C=CONFIG,SE=C.series;ST.length=0;C.teams.forEach(t=>ST.push([t.name,t.color]));
+let cur=-1,mode="auto",busy=false,resume=null,skipR=false,SCS=[...C.startScores],base=[...SCS];
+const gm=$("#gm"),L=(h,c="")=>{const o=$("#ov");o.className="on "+c;o.innerHTML=h},clr=()=>{$("#ov").className="";$("#ov").innerHTML=""};
+const hold=ms=>new Promise(r=>{resume=()=>{resume=null;r()};if(mode==="auto")setTimeout(()=>resume&&resume(),ms)});
+const st=t=>$("#st").textContent=t;
+const sil="<svg viewBox='0 0 200 240'><circle cx='100' cy='112' r='40'/><path d='M14 240Q24 170 100 160Q176 170 186 240Z'/></svg>";
+async function b1(){const d=SCS.map((s,i)=>s-base[i]),best=Math.max(...d),mx=Math.max(1,...SCS);gm.style.opacity=0;
+ L(`<div class="sb"><h2>СТОП. СНЯТО.</h2>${ST.map((s,i)=>`<div class="rw"><i style="background:${s[1]}"></i><span>${s[0]}</span><div class="br"><u style="background:${s[1]};width:0" data-w="${SCS[i]/mx*100}"></u></div><b>${SCS[i]}</b></div>`).join("")}${best>0?`<p>Лучший дубль: ${ST[d.indexOf(best)][0]} (+${best})</p>`:""}</div>`);
+ S.boom();await wait(80);document.querySelectorAll(".rw u").forEach(u=>u.style.width=u.dataset.w+"%");await hold(7000)}
+const SPL={
+"-1>0":async()=>{gm.style.opacity=0;L(`<div class="hd" style="background:${SE[0].color}"><svg viewBox="0 0 1920 1080">${Array.from({length:8},(_,i)=>`<g transform="translate(${130+i*237} 1010)"><g class="h" style="--d:${i*.08}s"><circle cy="-130" r="46" class="${i==3?"hl":""}"/><path d="M-90 0Q-80 -70 0 -80Q80 -70 90 0Z" class="${i==3?"hl":""}"/></g></g>`).join("")}</svg></div>`);
+  S.boom();await wait(1700);document.querySelectorAll(".hl").forEach(e=>e.classList.add("lit"));S.flash();await wait(1100);return true},
+"0>1":async()=>{const yrs=["1380","1453","1698","1812","1869","1917","1945","1961","1066","1206","1492","1789"];
+  L(`<div class="fl"><div id="fs">${yrs.map(y=>`<div class="fc"><div class="img">${sil}</div><small>${y}</small></div>`).join("")}</div></div>`);
+  await wait(700);const f=$("#fs");S.clap();f.style.transform="translate(0,156px) scale(.62)";await wait(1300);
+  $("#ov>div").classList.add("cap");S.gear();f.style.transition="transform 2.6s cubic-bezier(.5,0,.3,1)";f.style.transform="translate(-3050px,156px) scale(.62)";await wait(2900);S.flash();return false}};
+const gen=async()=>{S.flash();L('<div class="bk"></div>');await wait(900);return false};
+async function b3(i,keep){const s=SE[i],h=`<div class="ti" style="background:${keep?"transparent":s.color};color:${s.ink||"#14100e"}"><small>СЕРИЯ ${i+1} ИЗ ${SE.length}</small><b>${s.name}</b></div>`;
+ keep?$("#ov").insertAdjacentHTML("beforeend",h):L(h);S.boom();await hold(3200)}
+async function b4(i){const r=SE[i].rules.filter(Boolean);for(let k=0;k<r.length&&!skipR;k++){L(`<div class="ru"><div class="it"><p>${r[k]}</p><small>${k+1} / ${r.length}</small></div></div>`);S.tick();await hold(7000)}skipR=false}
+async function b5(i){L(`<div class="mt show"><div class="stk"></div><div class="cb"><small>СЕРИЯ ${i+1} · ДУБЛЬ 1</small><b>МОТОР!</b></div></div>`);setTimeout(S.clap,520);await wait(1900);clr();showGame(i)}
+function showGame(i){const s=SE[i];base=[...SCS];
+ if(s.page){gm.src=`${s.page}?embed=1&scores=${SCS.join(",")}`;gm.style.opacity=1}else{gm.style.opacity=0;L(`<div class="ph"><small>СЕРИЯ ${i+1} ИЗ ${SE.length}</small><b>${s.name}</b><p>Здесь будет игра. Нажми «Дальше ▶».</p></div>`)}
+ st(`Серия ${i+1}: ${s.name}. Игра идёт. Для следующей серии нажми «Дальше ▶».`)}
+async function run(i){busy=true;const f=cur;if(f>=0)await b1();const keep=await (SPL[f+">"+i]||gen)();await b3(i,keep);await b4(i);await b5(i);cur=i;busy=false}
+const next=()=>{if(resume)return resume();if(busy)return;if(cur+1>=SE.length)return st("Все серии пройдены. Награждение появится в следующих блоках.");run(cur+1)};
+addEventListener("message",e=>{const d=e.data||{};if(d.t==="scores"&&d.s)SCS=d.s;if(d.t==="done")st("Заставка закончилась. Нажми «Дальше ▶», чтобы начать серию 1.")});
+const G=[["play","▶ Играть подсказку"],["next","Следующая подсказка"],["reveal","Показать ответ"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["ok","ПРИНЯТО"],["no","ПЕРЕСНЯТЬ"],["sub","Текст подсказок"],["round","Следующая личность"]];
+$("#gc").innerHTML=G.map(([c,l])=>`<button data-c="${c}">${l}</button>`).join("");
+$("#ctl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(AC)AC.resume();const d=b.dataset;
+ if(d.c){if(cur===0)gm.contentWindow.postMessage({cmd:d.c},"*");return}
+ if(d.n==="next")next();else if(d.n==="rules"){skipR=true;if(resume)resume()}else if(d.n==="mode"){mode=mode==="auto"?"hand":"auto";b.textContent="Режим: "+(mode==="auto"?"Авто":"Ручной")}
+ else if(d.n==="snd"){mute=!mute;b.textContent="Звук: "+(mute?"выкл":"вкл")}else if(d.n==="fs")$("#wrap").requestFullscreen?.()};
+$("#stage").addEventListener("pointerdown",()=>{if(resume&&busy)resume()});
+$("#gate").onclick=()=>{ctx().resume();try{navigator.wakeLock?.request("screen")}catch{}$("#gate").classList.add("off");gm.src="premiere.html?embed=1";gm.style.opacity=1;st("Идёт заставка (около 12 секунд).")};
+fit();
+</script>
