@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хронограф: тест «Кинопремьера»</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>if(location.search.includes("embed"))document.documentElement.className="embed"</script>
 <style>
 :root{color-scheme:dark;--hd:Oswald,"Arial Narrow",sans-serif;--sf:"Cormorant Garamond",Georgia,serif;--mo:"IBM Plex Mono",monospace;--cr:#f1e6d0;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -14,10 +15,6 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 .bar{position:absolute;left:0;right:0;height:138px;background:#000;z-index:30;font:500 27px var(--mo);letter-spacing:.12em;color:#cdbf9f;padding:0 70px}
 #top{top:0;display:flex;align-items:center;justify-content:space-between}
 #bot{bottom:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
-#sub{height:64px;text-align:center;font:italic 600 56px/64px var(--sf);letter-spacing:0;color:#fff;text-shadow:0 0 8px #000,0 2px 0 #000;white-space:nowrap}
-.r2{display:flex;justify-content:space-between;align-items:center;font-size:24px}
-#lv em{font-style:normal;margin:0 10px;padding:2px 16px;border:2px solid #4a4030;border-radius:30px;color:#7a6e58}#lv em.a{border-color:var(--cr);color:var(--cr)}
-#sc2 i{display:inline-block;width:20px;height:20px;margin:0 8px 0 24px;vertical-align:-3px}
 #pic{position:absolute;left:0;top:138px;width:1920px;height:804px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#2a1c10,#0e0a08 72%)}
 .sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s}.sc.on{opacity:1;visibility:visible}
 .sc svg{position:absolute;inset:0;width:100%;height:100%}
@@ -44,26 +41,6 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 #dr{position:absolute;left:0;right:0;top:660px;text-align:center;font:400 28px var(--mo);letter-spacing:.3em;color:#a89a7c}
 #flare{position:absolute;left:-30%;top:398px;width:160%;height:10px;background:linear-gradient(90deg,#0000,#ffd9a0,#fff,#ffd9a0,#0000);filter:blur(4px);opacity:0}#title.on #flare{animation:fr 2.4s ease-in .6s}
 @keyframes fr{0%{opacity:0;transform:translateX(-35%) scaleX(.3)}50%{opacity:1}100%{opacity:0;transform:translateX(35%) scaleX(1)}}
-.h{transform:translateY(420px)}.on .h{animation:up .5s cubic-bezier(.2,1.3,.4,1) var(--d) forwards}@keyframes up{to{transform:none}}
-#ig{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.6,0,.3,1)}.go #ig{transform:scale(60)}
-#bt{position:absolute;left:70px;top:56px;font:500 40px var(--mo);letter-spacing:.3em;color:#14100e}
-#bn{position:absolute;left:60px;bottom:20px;font:700 310px/1 var(--hd);color:#14100e;transform:scale(2.4);opacity:0;transform-origin:left bottom}#bass.on #bn{animation:sl .45s cubic-bezier(.2,1.4,.4,1) 1.2s forwards}@keyframes sl{to{transform:none;opacity:1}}
-#game{filter:contrast(1.12)}
-#cast{position:absolute;left:0;right:0;top:50px;text-align:center;font:400 30px var(--mo);letter-spacing:.35em;color:#c9bda2}
-#frs{position:absolute;left:70px;top:120px;display:flex;gap:60px}
-.fr{position:relative;width:400px;cursor:pointer;transition:transform .3s,opacity .4s}.fr:hover{transform:translateY(-8px)}
-.img{height:470px;border:10px solid #2b241b;background:radial-gradient(circle at 50% 35%,#9a9a94,#2b2b28);position:relative;overflow:hidden}
-.img::before,.img::after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#0e0a08 0 18px,transparent 18px 38px)}.img::before{top:6px}.img::after{bottom:6px}
-.img svg{position:absolute;inset:0;width:100%;height:100%;fill:#0c0c0b}
-.pl{margin-top:14px;display:flex;align-items:center;gap:20px;padding:6px 20px;border:3px double #cfc3a8;color:#fff}.pl b{font:italic 600 84px/1 var(--sf)}.pl span{font:400 26px var(--mo);letter-spacing:.1em}
-.fr.sel .img{border-color:#fff;box-shadow:0 0 0 6px #fff4}
-.fr.bad{opacity:.3;animation:shk .5s}.fr.bad .img::after{content:"✕";height:auto;top:130px;bottom:auto;left:0;right:0;background:none;text-align:center;font:700 220px/1 var(--hd);color:#e0513f}
-.fr.win .img{border-color:#6fe3a0;box-shadow:0 0 0 8px #6fe3a066}.fr.win .pl{border-color:#6fe3a0}
-@keyframes shk{20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}}
-#spot{position:absolute;inset:0;z-index:18;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0000 0,#0000 150px,#050302ea 380px)}.lit #spot{opacity:1}
-#clap{position:absolute;left:510px;top:170px;width:900px;z-index:19;display:none}#clap.show{display:block;animation:pp .3s}@keyframes pp{from{transform:scale(.85);opacity:0}}
-.stk{height:96px;background:repeating-linear-gradient(-55deg,#f1e6d0 0 50px,#111 50px 100px);border:6px solid #f1e6d0;transform-origin:left bottom;transform:rotate(-24deg)}.show .stk{animation:ck .25s ease-in .45s forwards}@keyframes ck{to{transform:none}}
-.cb{background:#000;border:6px solid #f1e6d0;padding:20px 30px 30px;text-align:center}.cb small{display:block;font:400 28px var(--mo);letter-spacing:.3em;color:#a89a7c}.cb b{font:700 180px/1.1 var(--hd);letter-spacing:.05em}
 #gate{position:absolute;inset:0;z-index:50;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#3a2614,#090605 70%);cursor:pointer;transition:opacity .8s}
 #gate.off{opacity:0;pointer-events:none}
 #gate b{display:block;font:700 clamp(30px,7vw,80px) var(--hd);letter-spacing:.15em}#gate span{font:clamp(14px,2vw,22px) var(--mo);letter-spacing:.3em;color:#a89a7c}
@@ -72,6 +49,9 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 .gr2 button{font:inherit;color:inherit;background:#1a130c;border:1px solid #5a4a30;border-radius:10px;padding:.7em .4em;cursor:pointer}.gr2 button:active{transform:scale(.96)}
 #ctl p{font-size:14px;opacity:.75;margin:8px 0}
 :focus-visible{outline:2px solid #e8b73a;outline-offset:2px}
+
+.gr2 a{display:block;text-align:center;text-decoration:none;font:inherit;color:inherit;background:#1a130c;border:1px solid #5a4a30;border-radius:10px;padding:.7em .4em}
+.embed #wrap{position:fixed;inset:0;width:auto;aspect-ratio:auto}.embed #ctl,.embed #gate{display:none}
 </style>
 <div id="wrap"><div id="stage">
 <div class="bar" id="top"><span>ХРОНОГРАФ</span><span id="ttl">ПРЕМЬЕРА</span><span id="tc">00:00:00</span></div>
@@ -79,16 +59,13 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 <div class="sc" id="leader"><svg viewBox="0 0 1920 804"><g fill="none" stroke="#2a2a28" stroke-width="5"><circle cx="960" cy="402" r="330"/><circle cx="960" cy="402" r="260" stroke-width="3"/><path d="M0 402H1920M960 0V804"/></g></svg><div id="sweep"></div><b id="num">3</b></div>
 <div class="sc" id="logos"><svg id="mk" viewBox="-150 -150 300 300"></svg><div id="lg"></div></div>
 <div class="sc" id="title"><h1 id="tt">ХРОНОГРАФ</h1><div id="ln"></div><p id="sb">Тысяча лет за два часа</p><small id="dr">ИГРА ПО ИСТОРИИ X–XX ВЕКОВ</small><i id="flare"></i></div>
-<div class="sc" id="bass"><svg viewBox="0 0 1920 804"><rect width="1920" height="804" fill="#d63a2b"/><g id="hd"></g><circle id="ig" cx="841" cy="570" r="40" fill="#f3e7cf"/></svg><div id="bt">СЕРИЯ 1</div><div id="bn">Кто я?</div></div>
-<div class="sc" id="game"><div id="cast">РОЛЬ №1 · ГОЛОС ЗА КАДРОМ ВЕДЁТ ЗАПИСЬ</div><div id="frs"></div></div>
-<div id="clap"><div class="stk"></div><div class="cb"><small id="cs">СЕРИЯ 1 · ДУБЛЬ 1</small><b id="vd"></b></div></div>
-<div id="spot"></div><div id="grain"></div><div id="flick"></div><div id="dust"></div><div id="vig"></div><div id="fw"></div>
-</div>
-<div class="bar" id="bot"><div id="sub"></div><div class="r2"><span id="cl"></span><span id="lv"><em>Массовка ×1</em><em class="a">Второй план ×2</em><em>Главная роль ×3</em></span><span id="sc2"><i style="background:#e0513f"></i>14<i style="background:#3aa7a3"></i>9<i style="background:#e8b73a"></i>21</span></div></div>
+<div id="grain"></div><div id="flick"></div><div id="dust"></div><div id="vig"></div><div id="fw"></div></div>
+<div class="bar" id="bot"><span style="margin:auto">ТЫСЯЧА ЛЕТ ЗА ДВА ЧАСА</span></div>
 </div>
 <div id="gate"><div><b>ХРОНОГРАФ</b><span>КОСНИСЬ ЭКРАНА, ЧТОБЫ НАЧАТЬ ПРЕМЬЕРУ</span></div></div></div>
-<div id="ctl"><div class="gr2"><button data-a="intro">Заставка заново</button><button data-a="series">Серия 1: «Кто я?»</button><button data-a="ok">ПРИНЯТО</button><button data-a="no">ПЕРЕСНЯТЬ</button><button data-a="calm">Режим: Кинозал</button><button data-a="mute">Звук: вкл</button><button data-a="fs">На весь экран</button></div>
-<p>В серии 1 касайся экрана: тёмный зал освещается прожектором под пальцем. Касание рамки выбирает «актёра». Кнопки ПРИНЯТО и ПЕРЕСНЯТЬ имитируют решение учителя. «Кадры» это очки, а уровни внизу показывают, какую ставку выбрала команда.</p></div>
+<div id="ctl"><div class="gr2"><button data-a="intro">Заставка заново</button><button data-a="calm">Режим: Кинозал</button><button data-a="mute">Звук: вкл</button><button data-a="fs">На весь экран</button><a href="who.html">Дальше: серия 1 →</a></div>
+<p>Заставка идёт около 12 секунд: отсчёт, три студии (названия берутся из config.js), титульный экран. Это только вступление, сами игры лежат в отдельных файлах.</p></div>
+<script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let K=1,AC,mute=false,tok=0,sel=-1,hum,sec=0;
@@ -108,38 +85,21 @@ const show=id=>{document.querySelectorAll(".sc").forEach(e=>e.classList.toggle("
 const flash=()=>{const f=$("#fw");f.classList.remove("f");void f.offsetWidth;f.classList.add("f");S.flash()};
 function typeIt(el,t,my){el.textContent="";let i=0;return new Promise(r=>{const iv=setInterval(()=>{if(my!==tok){clearInterval(iv);return r()}el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);r()}},32)})}
 async function intro(){
- const my=++tok;$("#ttl").textContent="ПРЕМЬЕРА";$("#sub").textContent="";$("#cl").textContent="";$("#clap").classList.remove("show");$("#pic").classList.remove("lit");
+ const my=++tok;$("#ttl").textContent="ПРЕМЬЕРА";
  show("leader");for(let n=3;n>=1;n--){if(my!==tok)return;$("#num").textContent=n;const s=$("#sweep");s.style.animation="none";void s.offsetWidth;s.style.animation="";S.beep();await wait(1000)}
  for(let i=0;i<3;i++){if(my!==tok)return;flash();show("logos");const c=ST[i][1],sh=[`<circle r="105" fill="none" stroke="${c}" stroke-width="14" class="draw"/><circle r="38" fill="${c}"/>`,`<path d="M0 -115L100 70H-100Z" fill="none" stroke="${c}" stroke-width="14" class="draw"/><circle r="28" cy="20" fill="${c}"/>`,`<rect x="-90" y="-90" width="180" height="180" fill="none" stroke="${c}" stroke-width="14" class="draw"/><circle r="38" fill="${c}"/>`][i];
   $("#mk").innerHTML=sh;$("#lg").innerHTML=`<small>СТУДИЯ</small><b style="color:${c}">${ST[i][0]}</b>`;S.note(i);await wait(1500)}
  if(my!==tok)return;flash();show("title");S.boom();await wait(4600);
- if(my===tok)series(my);
+ 
 }
-async function series(my){
- my=my||++tok;$("#clap").classList.remove("show");show("bass");$("#ttl").textContent="СЕРИЯ 1 ИЗ 8 · КТО Я?";
- const x=i=>130+i*237;$("#bass svg").classList.remove("go");
- $("#hd").innerHTML=Array.from({length:8},(_,i)=>`<g transform="translate(${x(i)} 700)"><g class="h" style="animation-delay:${i*.08}s"><circle cy="-130" r="46" fill="#14100e"/><path d="M-90 0Q-80 -70 0 -80Q80 -70 90 0Z" fill="#14100e"/></g></g>`).join("");
- const b=$("#bn");b.style.animation="none";void b.offsetWidth;b.style.animation="";const p=$("#bass");p.classList.remove("on");void p.offsetWidth;p.classList.add("on");S.boom();
- await wait(2100);if(my!==tok)return;$("#bass svg").classList.add("go");S.flash();await wait(900);if(my!==tok)return;
- sel=-1;document.querySelectorAll(".fr").forEach(f=>f.className="fr");document.querySelectorAll(".nm").forEach(n=>n.textContent="?");
- show("game");$("#lv").children[1].className="a";
- for(let i=0;i<3&&my===tok;i++){$("#cl").textContent=`ПОДСКАЗКА ${i+1} ИЗ 3 · ЗА ВЕРНЫЙ ОТВЕТ: ${3-i} КАДРА`;await typeIt($("#sub"),CL[i],my);await wait(4200)}
-}
-function verdict(ok){
- if(!$("#game").classList.contains("on"))return;const fr=[...document.querySelectorAll(".fr")];
- if(ok){fr[1].classList.add("win");fr[1].querySelector(".nm").textContent="ЯРОСЛАВ МУДРЫЙ"}else{let i=sel>=0&&sel!==1?sel:0;fr[i].classList.remove("sel");fr[i].classList.add("bad")}
- const c=$("#clap");c.classList.remove("show");void c.offsetWidth;$("#vd").textContent=ok?"ПРИНЯТО":"ПЕРЕСНЯТЬ";$("#vd").style.color=ok?"#6fe3a0":"#ff6a5c";c.classList.add("show");
- setTimeout(S.clap,520);setTimeout(ok?S.ok:S.bad,700);setTimeout(()=>c.classList.remove("show"),2800);
-}
-const hats=['<path d="M62 100l10-30 14 20 14-20 14 20 14-20 10 30z"/>','<path d="M60 108Q100 56 140 108Z"/>','<ellipse cx="100" cy="92" rx="46" ry="26"/>','<path d="M62 112Q100 70 138 112Z"/><rect x="58" y="108" width="84" height="9"/>'];
-$("#frs").innerHTML=hats.map((h,i)=>`<div class="fr" data-i="${i}"><div class="img"><svg viewBox="0 0 200 240"><circle cx="100" cy="112" r="40"/><g transform="translate(0 14)">${h}</g><path d="M14 240Q24 170 100 160Q176 170 186 240Z"/></svg></div><div class="pl"><b>${"АБВГ"[i]}</b><span class="nm">?</span></div></div>`).join("");
-$("#frs").addEventListener("pointerdown",e=>{const f=e.target.closest(".fr");if(!f||f.classList.contains("bad"))return;document.querySelectorAll(".fr").forEach(x=>x.classList.remove("sel"));f.classList.add("sel");sel=+f.dataset.i;S.tick()});
-let lt;$("#pic").addEventListener("pointermove",e=>{if(!$("#game").classList.contains("on"))return;const r=$("#pic").getBoundingClientRect(),p=$("#pic");p.style.setProperty("--x",(e.clientX-r.left)/K+"px");p.style.setProperty("--y",(e.clientY-r.top)/K+"px");p.classList.add("lit");clearTimeout(lt);lt=setTimeout(()=>p.classList.remove("lit"),2200)});
 $("#dust").innerHTML="<i></i><i></i><i></i>";setInterval(()=>document.querySelectorAll("#dust i").forEach(i=>{i.style.left=Math.random()*1920+"px";i.style.opacity=Math.random()<.5?0:.05+Math.random()*.12}),140);
 setInterval(()=>{if(!sec&&!hum)return;sec++;const t=sec;$("#tc").textContent=[t/3600|0,t/60%60|0,t%60].map(n=>String(n).padStart(2,"0")).join(":")},1000);
-const A={intro,series:()=>series(),ok:()=>verdict(true),no:()=>verdict(false),calm(b){$("#stage").classList.toggle("calm");b.textContent="Режим: "+($("#stage").classList.contains("calm")?"Спокойный":"Кинозал")},
+
+if(window.CONFIG){ST.length=0;CONFIG.teams.forEach(t=>ST.push([t.name,t.color]))}
+const A={intro,calm(b){$("#stage").classList.toggle("calm");b.textContent="Режим: "+($("#stage").classList.contains("calm")?"Спокойный":"Кинозал")},
 mute(b){mute=!mute;b.textContent="Звук: "+(mute?"выкл":"вкл");if(hum)hum.gain.value=mute?0:.02},fs:()=>$("#wrap").requestFullscreen?.()};
 $("#ctl").onclick=e=>{const b=e.target.closest("button");if(b){if(AC)AC.resume();A[b.dataset.a](b)}};
 $("#gate").onclick=()=>{ctx().resume();S.hum();try{navigator.wakeLock?.request("screen")}catch{}$("#gate").classList.add("off");sec=1;intro()};
+if(document.documentElement.className==="embed"){sec=1;ctx().resume();S.hum();intro().then(()=>parent.postMessage({t:"done"},"*"))}
 fit();
 </script>
