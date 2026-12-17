@@ -34,9 +34,9 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 <div id="wrap"><div id="stage"><iframe id="gm" allow="autoplay"></iframe><div id="ov"></div><div id="fw"></div></div>
 <div id="gate"><div><b>ХРОНОГРАФ</b><span>КОСНИСЬ ЭКРАНА, ЧТОБЫ НАЧАТЬ</span></div></div></div>
 <div id="ctl"><p id="st">Нажми на экран выше, чтобы начать.</p>
-<div class="gr2"><button class="pri" data-n="next">Дальше ▶</button><button data-n="rules">Пропустить правила</button><button data-n="mode">Режим: Авто</button><button data-n="snd">Звук: вкл</button><button data-n="fs">На весь экран</button></div>
+<div class="gr2"><button class="pri" data-n="next">Следующая серия ▶</button><button data-n="rules">Пропустить правила</button><button data-n="mode">Режим: Авто</button><button data-n="snd">Звук: вкл</button><button data-n="fs">На весь экран</button></div>
 <p><b>Управление текущей игрой</b></p><div class="gr2" id="gc"></div>
-<p>«Дальше ▶» проходит удары перехода: счёт, склейка, титры, правила, хлопушка. В режиме «Авто» они идут сами, правила ждут касания экрана или кнопки. В режиме «Ручной» каждый удар ждёт «Дальше».</p></div>
+<p>«Следующая серия ▶» проходит удары перехода: счёт, склейка, титры, правила, хлопушка. В режиме «Авто» они идут сами, правила ждут касания экрана или кнопки. В режиме «Ручной» каждый удар ждёт «Дальше».</p></div>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -93,13 +93,13 @@ async function b3(i,keep){const s=SE[i],h=`<div class="ti" style="background:${k
 async function b4(i){const r=SE[i].rules.filter(Boolean);for(let k=0;k<r.length&&!skipR;k++){L(`<div class="ru"><div class="it"><p>${r[k]}</p><small>${k+1} / ${r.length}</small></div></div>`);S.tick();await hold(7000)}skipR=false}
 async function b5(i){L(`<div class="mt show"><div class="stk"></div><div class="cb"><small>СЕРИЯ ${i+1} · ДУБЛЬ 1</small><b>МОТОР!</b></div></div>`);setTimeout(S.clap,520);await wait(1900);clr();showGame(i)}
 function showGame(i){const s=SE[i];base=[...SCS];cmds(i);
- if(s.page){gm.src=`${s.page}?embed=1&scores=${SCS.join(",")}`;gm.style.opacity=1}else{gm.style.opacity=0;L(`<div class="ph"><small>СЕРИЯ ${i+1} ИЗ ${SE.length}</small><b>${s.name}</b><p>Здесь будет игра. Нажми «Дальше ▶».</p></div>`)}
- st(`Серия ${i+1}: ${s.name}. Игра идёт. Для следующей серии нажми «Дальше ▶».`)}
+ if(s.page){gm.src=`${s.page}?embed=1&scores=${SCS.join(",")}`;gm.style.opacity=1}else{gm.style.opacity=0;L(`<div class="ph"><small>СЕРИЯ ${i+1} ИЗ ${SE.length}</small><b>${s.name}</b><p>Здесь будет игра. Нажми «Следующая серия ▶».</p></div>`)}
+ st(`Серия ${i+1}: ${s.name}. Игра идёт. Для следующей серии нажми «Следующая серия ▶».`)}
 async function run(i){busy=true;const f=cur;try{if(f>=0)await b1();const keep=await (SPL[f+">"+i]||gen)();await b3(i,keep);await b4(i);await b5(i)}catch(e){console.error(e);resume=null;clr();showGame(i);st("Ошибка перехода ("+e.message+"). Серия "+(i+1)+" открыта без эффектов.")}cur=i;busy=false}
 const next=()=>{if(resume)return resume();if(busy)return;if(cur+1>=SE.length)return st("Все серии пройдены. Награждение появится в следующих блоках.");run(cur+1)};
-addEventListener("message",e=>{const d=e.data||{};if(d.t==="scores"&&d.s)SCS=d.s;if(d.t==="done")st("Заставка закончилась. Нажми «Дальше ▶», чтобы начать серию 1.")});
-const CM={expedition:[["go","Дальше (событие)"],["lock","Зафиксировать"],["hint","Подсказка −1"],["skip","Время вышло"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]]],who:[["play","▶ Играть подсказку"],["next","Следующая подсказка"],["reveal","Показать ответ"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["ok","ПРИНЯТО"],["no","ПЕРЕСНЯТЬ"],["sub","Текст подсказок"],["round","Следующая личность"]],
-chrono:[["start","▶ Таймер"],["go","Дальше"],["skip","Закончить таймер"],["part","Следующая часть"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["c0","✓ "+ST[0][0]],["c1","✓ "+ST[1][0]],["c2","✓ "+ST[2][0]],["ok","ПРИНЯТО (день)"],["no","ПЕРЕСНЯТЬ (день)"],["reveal","Показать ответ"]]};
+addEventListener("message",e=>{const d=e.data||{};if(d.t==="scores"&&d.s)SCS=d.s;if(d.t==="done")st("Заставка закончилась. Нажми «Следующая серия ▶», чтобы начать серию 1.")});
+const CM={expedition:[["go","Следующее событие"],["lock","Зафиксировать"],["hint","Подсказка −1"],["skip","Время вышло"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]]],who:[["play","▶ Играть подсказку"],["next","Следующая подсказка"],["reveal","Показать ответ"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["ok","ПРИНЯТО"],["no","ПЕРЕСНЯТЬ"],["sub","Текст подсказок"],["round","Следующая личность"]],
+chrono:[["start","▶ Таймер"],["go","Дальше (кадр или пара)"],["skip","Закончить таймер"],["part","Следующая часть"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["c0","✓ "+ST[0][0]],["c1","✓ "+ST[1][0]],["c2","✓ "+ST[2][0]],["ok","ПРИНЯТО (день)"],["no","ПЕРЕСНЯТЬ (день)"],["reveal","Показать ответ"]]};
 const cmds=i=>{const k=((SE[i]||{}).page||"").replace(".html","");$("#gc").innerHTML=(CM[k]||[]).map(([c,l])=>`<button data-c="${c}">${l}</button>`).join("")};
 $("#ctl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(AC)AC.resume();const d=b.dataset;
  if(d.c){if(SE[cur]&&SE[cur].page)gm.contentWindow.postMessage({cmd:d.c},"*");return}
