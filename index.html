@@ -68,6 +68,7 @@ if(!window.CONFIG){window.CONFIG={};WARN="ПРОБЛЕМА: файл config.js �
 else if(!CONFIG.series)WARN="ПРОБЛЕМА: в config.js нет раздела series, это старая версия файла. Загрузи новый config.js в папку public. Сайт пока работает на встроенных данных."
 CONFIG.teams=CONFIG.teams||DEF.teams;CONFIG.startScores=CONFIG.startScores||DEF.startScores;CONFIG.series=CONFIG.series||DEF.series;
 const C=CONFIG,SE=C.series;ST.length=0;C.teams.forEach(t=>ST.push([t.name,t.color]));
+S.gear=()=>{for(let i=0;i<10;i++)tone(300+(i%2)*80,.05,{type:"square",v:.06,t:i*.07});noise(.9,{f:200,type:"lowpass",v:.2})};
 let cur=-1,mode="auto",busy=false,resume=null,skipR=false,SCS=[...C.startScores],base=[...SCS];
 const gm=$("#gm"),L=(h,c="")=>{const o=$("#ov");o.className="on "+c;o.innerHTML=h},clr=()=>{$("#ov").className="";$("#ov").innerHTML=""};
 const hold=ms=>new Promise(r=>{resume=()=>{resume=null;r()};if(mode==="auto")setTimeout(()=>resume&&resume(),ms)});
@@ -79,6 +80,9 @@ async function b1(){const d=SCS.map((s,i)=>s-base[i]),best=Math.max(...d),mx=Mat
 const SPL={
 "-1>0":async()=>{gm.style.opacity=0;L(`<div class="hd" style="background:${SE[0].color}"><svg viewBox="0 0 1920 1080">${Array.from({length:8},(_,i)=>`<g transform="translate(${130+i*237} 1010)"><g class="h" style="--d:${i*.08}s"><circle cy="-130" r="46" class="${i==3?"hl":""}"/><path d="M-90 0Q-80 -70 0 -80Q80 -70 90 0Z" class="${i==3?"hl":""}"/></g></g>`).join("")}</svg></div>`);
   S.boom();await wait(1700);document.querySelectorAll(".hl").forEach(e=>e.classList.add("lit"));S.flash();await wait(1100);return true},
+"1>2":async()=>{L(`<div class="fl">${Array.from({length:10},(_,i)=>`<div class="img tf" style="position:absolute;width:300px;height:360px;left:${120+i*165}px;top:-420px;transition:transform 1s cubic-bezier(.3,1.3,.5,1) ${(i*.12).toFixed(2)}s" data-r="${(Math.random()*40-20)|0}" data-y="${(200+Math.random()*350)|0}">${sil}</div>`).join("")}</div>`);
+  await wait(60);document.querySelectorAll(".tf").forEach(e=>e.style.transform=`translateY(${+e.dataset.y+420}px) rotate(${e.dataset.r}deg)`);for(let i=0;i<10;i++)setTimeout(S.tick,500+i*120);
+  await wait(2200);S.gear();const o=$("#ov>div");o.style.transition="transform 1.6s ease-in,opacity 1.6s";o.style.transform="scale(2.4)";o.style.opacity=0;await wait(1700);return false},
 "0>1":async()=>{const yrs=["1380","1453","1698","1812","1869","1917","1945","1961","1066","1206","1492","1789"];
   L(`<div class="fl"><div id="fs">${yrs.map(y=>`<div class="fc"><div class="img">${sil}</div><small>${y}</small></div>`).join("")}</div></div>`);
   await wait(700);const f=$("#fs");S.clap();f.style.transform="translate(0,156px) scale(.62)";await wait(1300);
@@ -91,10 +95,10 @@ async function b5(i){L(`<div class="mt show"><div class="stk"></div><div class="
 function showGame(i){const s=SE[i];base=[...SCS];cmds(i);
  if(s.page){gm.src=`${s.page}?embed=1&scores=${SCS.join(",")}`;gm.style.opacity=1}else{gm.style.opacity=0;L(`<div class="ph"><small>СЕРИЯ ${i+1} ИЗ ${SE.length}</small><b>${s.name}</b><p>Здесь будет игра. Нажми «Дальше ▶».</p></div>`)}
  st(`Серия ${i+1}: ${s.name}. Игра идёт. Для следующей серии нажми «Дальше ▶».`)}
-async function run(i){busy=true;const f=cur;if(f>=0)await b1();const keep=await (SPL[f+">"+i]||gen)();await b3(i,keep);await b4(i);await b5(i);cur=i;busy=false}
+async function run(i){busy=true;const f=cur;try{if(f>=0)await b1();const keep=await (SPL[f+">"+i]||gen)();await b3(i,keep);await b4(i);await b5(i)}catch(e){console.error(e);resume=null;clr();showGame(i);st("Ошибка перехода ("+e.message+"). Серия "+(i+1)+" открыта без эффектов.")}cur=i;busy=false}
 const next=()=>{if(resume)return resume();if(busy)return;if(cur+1>=SE.length)return st("Все серии пройдены. Награждение появится в следующих блоках.");run(cur+1)};
 addEventListener("message",e=>{const d=e.data||{};if(d.t==="scores"&&d.s)SCS=d.s;if(d.t==="done")st("Заставка закончилась. Нажми «Дальше ▶», чтобы начать серию 1.")});
-const CM={who:[["play","▶ Играть подсказку"],["next","Следующая подсказка"],["reveal","Показать ответ"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["ok","ПРИНЯТО"],["no","ПЕРЕСНЯТЬ"],["sub","Текст подсказок"],["round","Следующая личность"]],
+const CM={expedition:[["go","Дальше (событие)"],["lock","Зафиксировать"],["hint","Подсказка −1"],["skip","Время вышло"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]]],who:[["play","▶ Играть подсказку"],["next","Следующая подсказка"],["reveal","Показать ответ"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["ok","ПРИНЯТО"],["no","ПЕРЕСНЯТЬ"],["sub","Текст подсказок"],["round","Следующая личность"]],
 chrono:[["start","▶ Таймер"],["go","Дальше"],["skip","Закончить таймер"],["part","Следующая часть"],["b0","Звонок: "+ST[0][0]],["b1","Звонок: "+ST[1][0]],["b2","Звонок: "+ST[2][0]],["c0","✓ "+ST[0][0]],["c1","✓ "+ST[1][0]],["c2","✓ "+ST[2][0]],["ok","ПРИНЯТО (день)"],["no","ПЕРЕСНЯТЬ (день)"],["reveal","Показать ответ"]]};
 const cmds=i=>{const k=((SE[i]||{}).page||"").replace(".html","");$("#gc").innerHTML=(CM[k]||[]).map(([c,l])=>`<button data-c="${c}">${l}</button>`).join("")};
 $("#ctl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(AC)AC.resume();const d=b.dataset;
