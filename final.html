@@ -83,22 +83,29 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 .r2{font-size:21px;white-space:nowrap;gap:14px}#lv em{font-size:21px;margin:0 4px;padding:2px 12px}#sc2 i{margin:0 6px 0 16px}
 .embed #wrap{position:fixed;inset:0;width:auto;aspect-ratio:auto}.embed #ctl,.embed #gate{display:none}
 
-#pic{background:radial-gradient(ellipse at 50% 0,#1b2a5a,#050813 75%)}
+#pic{background:radial-gradient(ellipse at 50% 100%,#1b2a5a,#03050c 70%)}
 #main{position:absolute;inset:0;overflow:hidden}
-#big{position:absolute;left:0;right:0;top:230px;text-align:center;font:700 180px/1 var(--hd);color:#e8b73a}#sub3{position:absolute;left:0;right:0;top:450px;text-align:center;font:italic 600 64px var(--sf)}
-#fog{position:absolute;left:0;right:0;top:24px;display:flex;justify-content:center;gap:120px;filter:blur(16px);opacity:.7;font:700 90px var(--hd)}
-.cols{position:absolute;left:70px;right:70px;top:150px;display:flex;gap:40px}
-.tp{flex:1;padding:24px;border:4px solid var(--c);border-radius:18px;background:#0a1020;text-align:center}.tp b{display:block;font:700 60px var(--hd);color:var(--c)}.tp small{display:block;margin:6px 0 18px;font:400 28px var(--mo);color:#a9b5d8}
-.op{display:grid;grid-template-columns:1fr 1fr;gap:16px}.op div{padding:26px 0;border:4px solid var(--c);border-radius:14px;font:700 56px var(--hd);cursor:pointer;color:#fff}.op div:active{background:var(--c)}
-.lk{padding:60px 0;font:700 44px var(--hd);color:#e8b73a;cursor:pointer}
-#q{position:absolute;left:100px;right:100px;top:40px;text-align:center;font:italic 600 54px/1.2 var(--sf)}
-.cards{position:absolute;left:50px;right:50px;top:230px;display:flex;gap:18px}.cd{flex:1;height:360px;padding:18px;border:4px solid #3a4a80;background:#0a1020;font:italic 600 32px/1.2 var(--sf);color:#e8e0f5}.cd b{display:block;font:700 70px var(--hd);font-style:normal;color:#e8b73a;margin-bottom:8px}
-.ch .cd.on{background:#e6dcc6;color:#14100e;border-color:#fff}.ch .cd.nw{animation:cdn .6s both}@keyframes cdn{from{transform:translateY(-300px) rotate(-6deg);opacity:0}}
-.ev3{flex:1;text-align:center;padding-top:30px;opacity:.55}.ev3.cur{opacity:1}.ev3 b{display:block;margin-top:16px;font:700 54px var(--hd);color:var(--c)}
+#main::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s;background:radial-gradient(ellipse at 30% 60%,#cfd8e855,#0000 60%),radial-gradient(ellipse at 70% 40%,#9fb0cc44,#0000 60%)}#main.fogged::after{opacity:1;animation:drf 12s ease-in-out infinite alternate}@keyframes drf{to{transform:translateX(120px)}}
+.n{position:absolute;top:230px;width:560px;text-align:center;font:700 230px/1 var(--hd);transition:all 2.2s}.n small{display:block;font:500 44px var(--mo);letter-spacing:.1em}.fogged .n{filter:blur(28px);opacity:.3;transform:scale(1.25)}
+#big{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 180px/1 var(--hd);color:#e8b73a;opacity:0;transition:opacity 1.5s}#big2{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 54px var(--hd);letter-spacing:.2em;color:#e8b73a}
+.col{position:absolute;top:100px;width:560px;text-align:center}.col h3{margin:0 0 14px;font:700 58px var(--hd);color:var(--c)}.col h3 small{display:block;font:400 28px var(--mo);color:#a9b5d8}
+.tr{position:relative;width:500px;height:26px;margin:90px auto 60px;background:#ffffff22;border-radius:13px;touch-action:none}.tr u{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:13px}.tr i{position:absolute;top:-37px;width:100px;height:100px;margin-left:-50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e8b73a 60%,#8a6a10);box-shadow:0 0 30px #e8b73a99}
+.sv{font:700 110px/1 var(--hd)}.sv small{display:block;font:500 40px var(--mo);color:#a9b5d8}.stamp{display:inline-block;margin-top:20px;padding:6px 30px;border:8px solid #6fe3a0;color:#6fe3a0;font:700 70px var(--hd);transform:rotate(-8deg);animation:slam .4s cubic-bezier(.2,1.5,.4,1)}@keyframes slam{from{transform:rotate(-8deg) scale(3);opacity:0}}
+.lc{height:106px;margin:0 0 8px;padding:10px 16px 10px 70px;position:relative;border:4px solid #3a4a80;background:#0a1020;font:italic 600 27px/1.15 var(--sf);color:#e8e0f5;cursor:pointer;text-align:left;display:flex;align-items:center}.lc b{position:absolute;left:14px;top:20px;font:700 50px var(--hd);font-style:normal;color:#e8b73a}.lc.s{border-color:#fff;background:#1a2a5a}.lc.g{background:#164a2c;border-color:#6fe3a0;animation:gl .5s}.lc.r{background:#4a1616;border-color:#ff6a5c;animation:gl .5s}@keyframes gl{from{transform:scale(1.08)}}
+#q{position:absolute;left:100px;right:100px;top:20px;text-align:center;font:italic 600 50px/1.2 var(--sf)}
+.cards{position:absolute;left:50px;right:50px;top:150px;display:flex;gap:18px}.cd{flex:1;height:340px;padding:18px;border:4px solid #3a4a80;background:#e6dcc6;color:#14100e;font:italic 600 30px/1.2 var(--sf)}.cd b{display:block;font:700 70px var(--hd);font-style:normal;color:#7a1018}.cd.nw{animation:cdn .6s both}@keyframes cdn{from{transform:translateY(-300px) rotate(-6deg);opacity:0}}
+.bd{position:absolute;top:540px;width:560px;text-align:center;font:700 44px/1.2 var(--hd)}
+.ev3{position:absolute;top:150px;width:560px;text-align:center;opacity:.5}.ev3.cur{opacity:1}.ev3 b{display:block;margin-top:16px;font:700 54px var(--hd);color:var(--c)}
 .enve{position:relative;width:360px;height:230px;margin:0 auto;background:var(--c);border-radius:10px}.enve i{position:absolute;left:0;right:0;top:0;height:120px;background:#0005;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}.enve.op i{transform:rotateX(180deg)}
-.rs{margin-top:14px;font:600 44px var(--mo)}.rs u{display:block;text-decoration:none;font:700 64px var(--hd)}.rs.ok u{color:#6fe3a0}.rs.no u{color:#ff6a5c}
-.pl3{position:absolute;bottom:0;width:480px;text-align:center;background:linear-gradient(var(--c),#0a1020);border-radius:14px 14px 0 0;animation:rise .9s cubic-bezier(.2,1.2,.4,1) both}@keyframes rise{from{transform:translateY(700px)}}.pl3 b{display:block;margin-top:14px;font:700 56px var(--hd)}.pl3 em{display:block;font:700 130px var(--hd);font-style:normal;color:#fff}.pl3 small{display:block;font:500 34px var(--mo)}
+.rs{margin-top:10px;font:600 40px var(--mo)}.rs u{display:block;text-decoration:none;font:700 70px var(--hd)}.rs.ok u{color:#6fe3a0}.rs.no u{color:#ff6a5c}
+.bu{position:absolute;left:180px;top:100px}.pt{position:absolute;width:12px;height:12px;border-radius:50%;animation:ex 1.6s ease-out forwards}.pt.gd{background:#e8b73a;box-shadow:0 0 12px #e8b73a}.pt.gr{background:#777;animation-name:ex2}@keyframes ex{to{transform:translate(var(--dx),var(--dy));opacity:0}}@keyframes ex2{to{transform:translate(var(--dx),240px);opacity:0}}
+.br2{position:absolute;left:60px;right:60px;height:130px;display:flex;align-items:center;gap:30px}.br2 span{width:330px;font:700 52px var(--hd);color:var(--c)}.br2 .bt{flex:1;height:60px;background:#ffffff14}.br2 u{display:block;height:100%;background:var(--c);box-shadow:0 0 30px var(--c);transition:width 3.8s cubic-bezier(.3,.7,.3,1)}.br2 em{width:170px;text-align:right;font:700 100px var(--hd);font-style:normal}
+.bm{position:absolute;top:-20px;width:520px;height:860px;background:linear-gradient(#ffe9b8aa,#0000 90%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+#dk{position:absolute;inset:0;background:#000}
+#wn{position:absolute;left:0;right:0;top:120px;text-align:center}#wn small{font:500 46px var(--mo);letter-spacing:.4em;color:#e8b73a}#wn b{display:block;min-height:210px;font:700 200px/1.1 var(--hd);color:var(--c);text-shadow:0 0 60px var(--c)}#wn p{font:italic 600 46px var(--sf)}
 .cf{position:absolute;top:-40px;width:14px;height:26px;animation:cf 3.5s linear infinite}@keyframes cf{to{transform:translateY(900px) rotate(720deg)}}
+.fr8{position:absolute;width:440px;height:262px;border:6px solid #2b241b;background:#120d09;padding:14px;opacity:0;text-align:center}.fr8.on{opacity:1;animation:cdn .5s both}.fr8 small{display:block;font:400 26px var(--mo);color:#a89a7c}.fr8 b{display:block;margin-top:8px;font:700 46px var(--hd)}.fr8 em{display:block;font:700 70px var(--hd);font-style:normal;color:#e8b73a}
+#rec2{position:absolute;left:0;right:0;top:700px;text-align:center;font:italic 600 44px var(--sf);color:#e8b73a}
 #cr{position:absolute;left:0;right:0;top:0;text-align:center;animation:cr 34s linear forwards}@keyframes cr{from{transform:translateY(804px)}to{transform:translateY(-2300px)}}#cr h2{font:700 90px var(--hd);color:#e8b73a;margin:80px 0 24px}#cr p{margin:6px 0;font:italic 600 54px var(--sf)}
 </style>
 <div id="wrap"><div id="stage">
@@ -106,9 +113,9 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 <div id="pic"><div id="tmr" style="background:#e8b73a"></div><div id="main"></div>
 <div id="grain"></div><div id="flick"></div><div id="dust"></div><div id="vig"></div><div id="fw"></div></div>
 <div class="bar" id="bot"><div class="r2"><span id="cl"></span><span id="sc2"></span></div></div>
-</div><div id="gate"><div><b>ФИНАЛЬНАЯ СТАВКА</b><span>КОСНИСЬ ЭКРАНА, ЧТОБЫ НАЧАТЬ</span></div></div></div>
-<div id="ctl"><p><b>Пульт (имитация).</b> Порядок: «Дальше» (ставки), «Закрыть ставки» (вопрос и таймер), «Показать цепочку», затем «Открыть конверт» и после каждого ПРИНЯТО (верно) или ПЕРЕСНЯТЬ. Потом «Итоги» и «Титры».</p>
-<div class="gr2"><button data-a="go">Дальше</button><button data-a="lock">Закрыть ставки</button><button data-a="chain">Показать цепочку</button><button data-a="open">Открыть конверт</button><button data-a="ok">ПРИНЯТО</button><button data-a="no">ПЕРЕСНЯТЬ</button><button data-a="results">Итоги</button><button data-a="credits">Титры</button><button data-a="mute">Звук: вкл</button><button data-a="fs">На весь экран</button></div></div>
+</div><div id="gate"><div><b>ФИНАЛ</b><span>КОСНИСЬ ЭКРАНА, ЧТОБЫ НАЧАТЬ</span></div></div></div>
+<div id="ctl"><p><b>Пульт (имитация).</b> Одна кнопка «Дальше» ведёт церемонию по сценарию: туман, ставки (капитаны тянут ползунки), сборка цепочки (капитаны касаются карточек), цепная реакция, три конверта, табло, тьма, победитель, лучшие дубли, титры. Во время анимаций кнопка ждёт.</p>
+<div class="gr2"><button data-a="next">Дальше ▶</button><button data-a="mute">Звук: вкл</button><button data-a="fs">На весь экран</button></div></div>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -131,45 +138,73 @@ function typeIt(el,t,my){el.textContent="";let i=0;return new Promise(r=>{const 
 
 
 if(!window.CONFIG){$("#gate").innerHTML="<div><b>НЕТ ФАЙЛА config.js</b><span>ПОЛОЖИ ЕГО РЯДОМ С ЭТОЙ СТРАНИЦЕЙ</span></div>";throw 0}
-const C=CONFIG,KF=C.final;ST.length=0;C.teams.forEach(t=>ST.push([t.name,t.color]));
+const C=CONFIG,KF=C.final,MXP=KF.stakes[KF.stakes.length-1],M=$("#main"),CX=[40,680,1320],W2=wait;ST.length=0;C.teams.forEach(t=>ST.push([t.name,t.color]));
 let SC=[...C.startScores];const Q=new URLSearchParams(location.search);if(Q.get("scores"))SC=Q.get("scores").split(",").map(Number);
-let ph="intro",stake=[-1,-1,-1],shown=-1,sv0=[0,0,0],ord=[],tl=0,tint,chainN=0,eo=[],ei=0,cOpen=false,res=[null,null,null],placeN=0,rank=[];
-const pct=t=>KF.stakes[stake[t]<0?0:stake[t]],sv=t=>Math.floor(SC[t]*pct(t)/100),mx=t=>Math.floor(SC[t]*KF.stakes[KF.stakes.length-1]/100),tmr=v=>$("#tmr").style.display=v?"block":"none";
-S.drum=()=>{for(let i=0;i<22;i++)noise(.07,{f:220,type:"lowpass",v:.1+i*.012,t:i*.075})};
-function add(t,d){SC[t]=Math.max(0,SC[t]+d);ui()}
-const fogRow=()=>`<div id="fog">${ST.map((s,i)=>`<span style="color:${s[1]}">${SC[i]}</span>`).join("")}</div>`;
-function draw(){let h="";
- if(ph==="intro")h=`<div id="big">ФИНАЛЬНАЯ СТАВКА</div><div id="sub3">табло уходит в туман</div>`+fogRow();
- else if(ph==="stake")h=fogRow()+`<div class="cols">${ST.map((s,t)=>`<div class="tp" style="--c:${s[1]}"><b>${s[0]}</b><small>МАКС. СТАВКА: ${mx(t)}</small>${stake[t]<0?`<div class="op">${KF.stakes.map((p,k)=>`<div data-s="${t}:${k}">${p}%</div>`).join("")}</div>`:`<div class="lk" data-r="${t}">${shown===t?"СТАВКА: "+sv(t):"🔒 СТАВКА СДЕЛАНА"}</div>`}</div>`).join("")}</div>`;
- else if(ph==="question")h=`<div id="q">${KF.question}</div><div class="cards">${ord.map((i,k)=>`<div class="cd"><b>${"АБВГД"[k]}</b>${KF.chain[i]}</div>`).join("")}</div>`;
- else if(ph==="chain")h=`<div id="q">Верная цепочка: каждое событие стало причиной следующего</div><div class="cards ch">${KF.chain.map((t,i)=>`<div class="cd ${i<chainN?"on":""} ${i===chainN-1?"nw":""}"><b>${i+1}</b>${i<chainN?t:""}</div>`).join("")}</div>`;
- else if(ph==="env")h=`<div id="q">Открываем конверты</div><div class="cols" style="top:240px">${eo.map((t,n)=>{const o=n<ei||(n===ei&&cOpen);return `<div class="ev3 ${n===ei?"cur":""}" style="--c:${ST[t][1]}"><div class="enve ${o?"op":""}"><i></i></div><b>${ST[t][0]}</b>${o?`<div class="rs ${res[t]||""}">СТАВКА ${sv0[t]}${res[t]==="ok"?`<u>ВЕРНО +${sv0[t]}</u>`:res[t]==="no"?`<u>СГОРЕЛА</u>`:""}</div>`:""}</div>`}).join("")}</div>`;
- else if(ph==="results"){const pos=[[1,300],[0,720],[2,1140]],hh=[440,560,340];h=`<div id="pod">${pos.map(([r,x],k)=>{const t=rank[r],vis=placeN>=3-r;return vis?`<div class="pl3" style="left:${x}px;height:${hh[k]}px;--c:${ST[t][1]}"><small>${r+1} МЕСТО</small><em>${SC[t]}</em><b>${ST[t][0]}</b></div>`:""}).join("")}${placeN>=3?Array.from({length:50},()=>`<s class="cf" style="left:${(Math.random()*1900)|0}px;background:${["#e8b73a","#e0513f","#3aa7a3","#fff"][(Math.random()*4)|0]};animation-delay:-${(Math.random()*3.5).toFixed(2)}s"></s>`).join(""):""}</div>`}
- else if(ph==="credits")h=`<div id="cr"><h2>В ГЛАВНЫХ РОЛЯХ</h2>${rank.map(t=>`<p><b style="color:${ST[t][1]}">${ST[t][0]}</b> · ${SC[t]} кадров</p>`).join("")}<h2>РЕЖИССЁР</h2><p>${KF.director}</p><h2>ЖЮРИ</h2>${KF.jury.map(j=>`<p>${j}</p>`).join("")}<h2>ПРИ УЧАСТИИ</h2><p>${KF.thanks}</p><h2>ХРОНОГРАФ</h2><p>Тысяча лет за два часа</p></div>`;
- $("#main").innerHTML=h;ui()}
-function hint(){const s=Math.ceil(tl/10);return ph==="intro"?"ФИНАЛ":ph==="stake"?"ДЕЛАЙТЕ ТАЙНЫЕ СТАВКИ":ph==="question"?`ФИНАЛЬНЫЙ ВОПРОС · ${s} С`:ph==="chain"?"ВЕРНАЯ ЦЕПОЧКА":ph==="env"?"КОНВЕРТЫ":ph==="results"?"ИТОГИ":"ТИТРЫ"}
-function ui(){$("#ttl").textContent="СЕРИЯ 8 ИЗ 8 · ФИНАЛЬНАЯ СТАВКА";$("#cl").textContent=hint();$("#sc2").innerHTML=ph==="intro"||ph==="stake"||ph==="question"?ST.map((s,i)=>`<i style="background:${s[1]}"></i>???`).join(""):ST.map((s,i)=>`<i style="background:${s[1]}"></i>${SC[i]}`).join("")}
-function go(){if(ph!=="intro")return;ph="stake";S.note(1);draw()}
-function lock(){if(ph!=="stake")return;stake=stake.map(x=>x<0?0:x);sv0=[0,1,2].map(sv);ph="question";ord=[...KF.chain.keys()].sort(()=>Math.random()-.5);S.boom();tl=KF.seconds*10;tmr(1);clearInterval(tint);
- tint=setInterval(()=>{tl--;$("#tmr").style.width=tl/(KF.seconds*10)*100+"%";if(tl<=100&&tl>0&&tl%10===0)S.tick();if(tl<=0){clearInterval(tint);tmr(0);S.bad();chain()}else $("#cl").textContent=hint()},100);draw()}
-function chain(){if(ph!=="question")return;clearInterval(tint);tmr(0);ph="chain";chainN=0;draw();KF.chain.forEach((_,i)=>setTimeout(()=>{chainN=i+1;S.clap();draw()},700+i*900))}
-function open(){if(ph==="chain"){ph="env";eo=[0,1,2].sort((a,b)=>SC[a]-SC[b]);ei=0;cOpen=false;draw();return}
- if(ph==="env"&&!cOpen&&ei<3){cOpen=true;S.drum();setTimeout(draw,1700)}}
-function verdict(okv){if(ph!=="env"||!cOpen)return;const t=eo[ei];res[t]=okv?"ok":"no";add(t,okv?sv0[t]:-sv0[t]);okv?(S.ok(),S.note(2)):S.bad();cOpen=false;ei++;draw()}
-function results(){if(ph!=="env"&&ph!=="chain")return;ph="results";rank=[0,1,2].sort((a,b)=>SC[b]-SC[a]);placeN=0;draw();[1,2,3].forEach(n=>setTimeout(()=>{placeN=n;if(n===3){S.fan?S.fan():0;S.note(2)}else S.clap();draw()},800+n*1900));S.drum()}
-function credits(){if(ph!=="results")return;ph="credits";draw()}
-$("#main").addEventListener("pointerdown",e=>{const s=e.target.closest("[data-s]");if(s&&ph==="stake"){const[t,k]=s.dataset.s.split(":").map(Number);stake[t]=k;shown=t;S.tick();draw();setTimeout(()=>{if(shown===t){shown=-1;draw()}},1300);return}
- const r=e.target.closest("[data-r]");if(r&&ph==="stake"){stake[+r.dataset.r]=-1;draw()}});
+let HIST=[];try{HIST=JSON.parse(Q.get("hist")||"[]")}catch(e){}
+const SEQ=["fog","stake","build","domino","env0","env1","env2","board","dark","win","best","credits"];
+let sq=-1,busy=false,pct=[0,0,0],stk=[0,0,0],lane=[],okc=[0,0,0],eo=[],SC0=[],rank=[],tl=0,tint,hb,resH=[];
+const tmr=v=>$("#tmr").style.display=v?"block":"none",scene=(h,c="")=>{M.className=c;M.innerHTML=h};
+const au=(k,f)=>{const p=KF.audio&&KF.audio[k];if(p&&!mute){const a=new Audio(p);a.onerror=f;a.play().catch(f)}else f()};
+const drum=()=>au("drum",()=>{for(let i=0;i<22;i++)noise(.07,{f:220,type:"lowpass",v:.1+i*.012,t:i*.075})});
+const applause=()=>au("applause",()=>{for(let i=0;i<40;i++)setTimeout(()=>noise(.12,{type:"highpass",f:1800+Math.random()*2000,v:.15}),i*90+Math.random()*60)});
+const fanfare=()=>au("fanfare",()=>[0,1,2].forEach(i=>setTimeout(()=>S.note(i),i*260)));
+const conf=()=>Array.from({length:70},()=>`<s class="cf" style="left:${(Math.random()*1900)|0}px;background:${["#e8b73a","#e0513f","#3aa7a3","#fff"][(Math.random()*4)|0]};animation-delay:-${(Math.random()*3.5).toFixed(2)}s"></s>`).join("");
+const cnt=(el,a,b)=>{const t0=Date.now();(function f(){const k=Math.min(1,(Date.now()-t0)/3800);if(el)el.textContent=Math.round(a+(b-a)*k);if(k<1)setTimeout(f,40)})()};
+function ui(){$("#ttl").textContent="СЕРИЯ 8 ИЗ 8 · ФИНАЛ";const h=sq<7;$("#cl").textContent=["ТУМАН","ТАЙНЫЕ СТАВКИ","СБОРКА ЦЕПОЧКИ","ЦЕПНАЯ РЕАКЦИЯ","КОНВЕРТ 1","КОНВЕРТ 2","КОНВЕРТ 3","ТАБЛО","ТЬМА","ПОБЕДИТЕЛЬ","ЛУЧШИЕ ДУБЛИ","ТИТРЫ"][Math.max(0,sq)]||"";
+ $("#sc2").innerHTML=ST.map((s,i)=>`<i style="background:${s[1]}"></i>${h?"???":SC[i]}`).join("")}
+async function fog(){busy=true;scene(ST.map((s,t)=>`<div class="n" style="left:${CX[t]}px;color:${s[1]}">${SC[t]}<small>${s[0]}</small></div>`).join("")+`<div id="big">ФИНАЛЬНАЯ СТАВКА</div>`);
+ await W2(1500);M.classList.add("fogged");S.boom();noise(1.8,{f:400,sw:3000,v:.25});await W2(2600);$("#big").style.opacity=1;S.note(1);await W2(1500);busy=false}
+function upd(t){const p=pct[t]/MXP;$("#fl"+t).style.width=p*100+"%";$("#hd"+t).style.left=p*100+"%";$("#sv"+t).innerHTML=`${pct[t]}%<small>${Math.floor(SC[t]*pct[t]/100)} КАДРОВ</small>`}
+function stakeS(){pct=[0,0,0];scene(ST.map((s,t)=>`<div class="col" style="left:${CX[t]}px;--c:${s[1]}"><h3>${s[0]}</h3><div class="tr" data-t="${t}"><u id="fl${t}"></u><i id="hd${t}"></i></div><div class="sv" id="sv${t}"></div></div>`).join("")+`<div id="big2">ТАЙНАЯ СТАВКА</div>`);[0,1,2].forEach(upd);
+ clearInterval(hb);hb=setInterval(()=>{const m=Math.max(...pct);if(m>0){tone(58,.2,{v:.12+.55*m/MXP,sl:34});setTimeout(()=>tone(52,.16,{v:.08+.4*m/MXP,sl:34}),170)}},750)}
+function sl(tr,e){const t=+tr.dataset.t,r=tr.getBoundingClientRect(),v=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*MXP);if(v!==pct[t]){pct[t]=v;S.tick();upd(t)}}
+function drawL(t){const L=lane[t];$("#ln"+t).innerHTML=L.o.map((c,k)=>`<div class="lc ${L.s===k?"s":""}" data-l="${t}:${k}"><b>${k+1}</b>${KF.chain[c]}</div>`).join("")}
+function buildS(){lane=[0,1,2].map(()=>({o:[...KF.chain.keys()].sort(()=>Math.random()-.5),s:-1}));
+ scene(ST.map((s,t)=>`<div class="col" style="left:${CX[t]}px;--c:${s[1]}"><h3>${s[0]}<small>СТАВКА ${stk[t]}</small></h3><div id="ln${t}"></div></div>`).join(""));[0,1,2].forEach(drawL);
+ tl=KF.seconds*10;tmr(1);clearInterval(tint);tint=setInterval(()=>{tl--;$("#tmr").style.width=tl/(KF.seconds*10)*100+"%";if(tl<=100&&tl>0&&tl%10===0)S.tick();if(tl<=0){clearInterval(tint);S.bad();next()}},100)}
+async function domino(){busy=true;clearInterval(tint);tmr(0);okc=lane.map(L=>L.o.every((v,k)=>v===k));
+ for(let k=0;k<KF.chain.length;k++){[0,1,2].forEach(t=>{const e=document.querySelectorAll(`#ln${t} .lc`)[k];if(e)e.classList.add(lane[t].o[k]===k?"g":"r")});tone(440*1.122**k,.3,{type:"triangle",v:.2});await W2(750)}
+ await W2(1500);scene(`<div id="q">Верная цепочка: каждое событие стало причиной следующего</div><div class="cards">${KF.chain.map((t,i)=>`<div class="cd nw" style="animation-delay:${i*400}ms"><b>${i+1}</b>${t}</div>`).join("")}</div>${ST.map((s,t)=>`<div class="bd" style="left:${CX[t]}px;color:${okc[t]?"#6fe3a0":"#ff6a5c"}">${s[0]}<br>${okc[t]?"ЦЕПОЧКА ВЕРНА":"ЦЕПОЧКА НАРУШЕНА"}</div>`).join("")}`);
+ KF.chain.forEach((_,i)=>setTimeout(S.clap,i*400));await W2(2600);busy=false}
+async function envS(n){busy=true;if(n===0){eo=[0,1,2].sort((a,b)=>SC[a]-SC[b]);SC0=[...SC];resH=[]}const t=eo[n];
+ scene(`<div id="q">Открываем конверты</div>`+eo.map((tt,i)=>`<div class="ev3 ${i===n?"cur":""}" style="left:${CX[i]}px;--c:${ST[tt][1]}"><div class="enve ${i<n?"op":""}" id="en${i}"><i></i></div><div class="bu" id="bu${i}"></div><b>${ST[tt][0]}</b><div class="rs" id="rs${i}">${resH[i]||""}</div></div>`).join(""));
+ drum();await W2(1800);const e=$("#en"+n);e.classList.add("op");await W2(700);const good=okc[t],sv=stk[t];
+ resH[n]=`СТАВКА ${sv}<u class="${good?"ok":"no"}" style="color:${good?"#6fe3a0":"#ff6a5c"}">${good?"ВЕРНО +"+sv:"СГОРЕЛА"}</u>`;$("#rs"+n).innerHTML=resH[n];
+ $("#bu"+n).innerHTML=Array.from({length:26},()=>`<s class="pt ${good?"gd":"gr"}" style="--dx:${(Math.random()*500-250)|0}px;--dy:${(Math.random()*-300-20)|0}px"></s>`).join("");
+ SC[t]=Math.max(0,SC[t]+(good?sv:-sv));if(good){S.ok();S.note(2)}else S.bad();await W2(2400);busy=false}
+async function boardS(){busy=true;rank=[0,1,2].sort((a,b)=>SC[b]-SC[a]);sq=7;ui();const mx=Math.max(1,...SC,...SC0);
+ scene(`<div id="q">Табло возвращается</div>`+ST.map((s,t)=>`<div class="br2" style="top:${150+t*190}px;--c:${s[1]}"><span>${s[0]}</span><div class="bt"><u id="bb${t}" style="width:${SC0[t]/mx*100}%"></u></div><em id="bn${t}">${SC0[t]}</em></div>`).join(""),"fogged");
+ await W2(900);M.classList.remove("fogged");await W2(700);[0,1,2].forEach(t=>{$("#bb"+t).style.width=SC[t]/mx*100+"%";cnt($("#bn"+t),SC0[t],SC[t])});for(let i=0;i<24;i++)setTimeout(S.tick,i*150);await W2(4400);busy=false}
+async function darkS(){busy=true;scene(`<div id="dk"><div class="bm" style="left:200px;animation-duration:3.1s"></div><div class="bm" style="left:860px;animation-duration:2.3s"></div><div class="bm" style="left:1500px;animation-duration:2.7s"></div></div>`);
+ drum();for(let i=0;i<10;i++)setTimeout(()=>tone(70+i*8,.5,{v:.15}),i*450);await W2(5200);const w=CX[rank[0]]+20;
+ document.querySelectorAll(".bm").forEach((b,i)=>{b.style.animation="none";b.style.transition="left 1.4s,transform 1.4s";b.style.left=(w+(i-1)*70)+"px";b.style.transform="none"});await W2(2600);busy=false}
+async function winS(){busy=true;const t=rank[0],nm=ST[t][0].toUpperCase();
+ scene(`<div class="bm" style="left:700px;animation:none;opacity:.8"></div><div id="wn" style="--c:${ST[t][1]}"><small>ПОБЕДИТЕЛЬ</small><b id="wb"></b><p>${rank.slice(1).map((x,i)=>`${i+2} МЕСТО · ${ST[x][0]} · ${SC[x]}`).join("&nbsp;&nbsp;&nbsp;&nbsp;")}</p></div>`+conf());
+ drum();await W2(1700);fanfare();applause();for(let i=0;i<=nm.length;i++)setTimeout(()=>{const e=$("#wb");if(e)e.textContent=nm.slice(0,i)},i*180);await W2(nm.length*180+2500);busy=false}
+async function bestS(){busy=true;const H=[...HIST];H[7]=SC.map((s,i)=>s-SC0[i]);let rec=null;
+ const fr=C.series.map((s,i)=>{const d=H[i];if(!d)return `<div class="fr8" style="left:${40+(i%4)*470}px;top:${60+((i/4)|0)*290}px"><small>СЕРИЯ ${i+1}</small><b>${s.name}</b><em>—</em></div>`;const m=Math.max(...d),t=d.indexOf(m);if(!rec||m>rec.m)rec={m,t,i};
+  return `<div class="fr8" style="left:${40+(i%4)*470}px;top:${60+((i/4)|0)*290}px"><small>СЕРИЯ ${i+1} · ${s.name}</small><b style="color:${ST[t][1]}">${ST[t][0]}</b><em>+${m}</em></div>`});
+ scene(`<div id="q" style="top:-4px;font-size:40px">Лучшие дубли урока</div>${fr.join("")}<div id="rec2"></div>`);
+ for(let i=0;i<fr.length;i++){await W2(600);const e=document.querySelectorAll(".fr8")[i];if(e)e.classList.add("on");S.clap()}
+ await W2(900);$("#rec2").textContent=rec?`РЕКОРД УРОКА: «${ST[rec.t][0]}» — серия ${rec.i+1}, +${rec.m} кадров`:"Данные серий появятся, когда урок пройдёт через режиссёра";S.note(2);await W2(2500);busy=false}
+function creditsS(){scene(`<div id="cr"><h2>В ГЛАВНЫХ РОЛЯХ</h2>${rank.map(t=>`<p><b style="color:${ST[t][1]}">${ST[t][0]}</b> · ${SC[t]} кадров</p>`).join("")}<h2>РЕЖИССЁР</h2><p>${KF.director}</p><h2>ЖЮРИ</h2>${KF.jury.map(j=>`<p>${j}</p>`).join("")}<h2>ПРИ УЧАСТИИ</h2><p>${KF.thanks}</p><h2>ХРОНОГРАФ</h2><p>Тысяча лет за два часа</p></div>`)}
+async function enter(n){sq=SEQ.indexOf(n);ui();if(n==="fog")await fog();else if(n==="stake")stakeS();else if(n==="build")buildS();else if(n==="domino")await domino();else if(n.startsWith("env"))await envS(+n[3]);else if(n==="board")await boardS();else if(n==="dark")await darkS();else if(n==="win")await winS();else if(n==="best")await bestS();else creditsS();ui()}
+async function next(){if(busy||sq>=SEQ.length-1)return;const c=SEQ[sq];
+ if(c==="stake"){busy=true;clearInterval(hb);stk=[0,1,2].map(t=>Math.floor(SC[t]*pct[t]/100));[0,1,2].forEach(t=>{const e=$("#sv"+t);if(e)e.innerHTML+=`<div class="stamp">СДЕЛАНО</div>`});S.clap();await W2(1500);busy=false}
+ else if(c==="build"){clearInterval(tint);tmr(0)}
+ await enter(SEQ[sq+1])}
+M.addEventListener("pointerdown",e=>{if(SEQ[sq]==="stake"){const tr=e.target.closest(".tr");if(tr){tr.setPointerCapture&&tr.setPointerCapture(e.pointerId);sl(tr,e)}}
+ else if(SEQ[sq]==="build"){const l=e.target.closest("[data-l]");if(!l)return;const[t,k]=l.dataset.l.split(":").map(Number),L=lane[t];if(L.s<0)L.s=k;else if(L.s===k)L.s=-1;else{[L.o[L.s],L.o[k]]=[L.o[k],L.o[L.s]];L.s=-1;S.tick()}drawL(t)}});
+M.addEventListener("pointermove",e=>{if(SEQ[sq]==="stake"&&e.buttons){const tr=e.target.closest(".tr");if(tr)sl(tr,e)}});
 $("#dust").innerHTML="<i></i><i></i><i></i>";setInterval(()=>document.querySelectorAll("#dust i").forEach(i=>{i.style.left=Math.random()*1920+"px";i.style.opacity=Math.random()<.5?0:.05+Math.random()*.12}),140);
 setInterval(()=>{if(!sec&&!hum)return;sec++;const t=sec;$("#tc").textContent=[t/3600|0,t/60%60|0,t%60].map(n=>String(n).padStart(2,"0")).join(":")},1000);
 
 
-const A={go,lock,chain,open,ok:()=>verdict(true),no:()=>verdict(false),results,credits,
-mute(b){mute=!mute;b.textContent="Звук: "+(mute?"выкл":"вкл");if(hum)hum.gain.value=mute?0:.02},fs:()=>$("#wrap").requestFullscreen?.()};
+const A={next,mute(b){mute=!mute;b.textContent="Звук: "+(mute?"выкл":"вкл");if(hum)hum.gain.value=mute?0:.02},fs:()=>$("#wrap").requestFullscreen?.()};
 $("#ctl").onclick=e=>{const b=e.target.closest("button");if(b){if(AC)AC.resume();A[b.dataset.a](b)}};
 addEventListener("message",e=>{const c=e.data&&e.data.cmd;if(A[c])A[c]({})});
 const _u=ui;ui=function(){_u();parent.postMessage({t:"scores",s:SC},"*")};
-$("#gate").onclick=()=>{ctx().resume();S.hum();try{navigator.wakeLock?.request("screen")}catch{}$("#gate").classList.add("off");sec=1;draw()};
-if(Q.has("embed")){sec=1;draw()}
+$("#gate").onclick=()=>{ctx().resume();S.hum();try{navigator.wakeLock?.request("screen")}catch{}$("#gate").classList.add("off");sec=1;enter("fog")};
+if(Q.has("embed")){sec=1;enter("fog")}
 fit();
 </script>
