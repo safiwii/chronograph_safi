@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0708">
+<title>Пульт Хронографа</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0708;color:#f1e6d0;font:17px/1.4 Georgia,serif;padding:calc(env(safe-area-inset-top) + 8px) 12px 120px;-webkit-tap-highlight-color:transparent}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}#dot{width:14px;height:14px;border-radius:50%;background:#c33;flex:none}#dot.on{background:#4c4}
+h1{margin:0;font:700 26px/1.1 "Arial Narrow",Arial,sans-serif;letter-spacing:.03em}small{opacity:.7}
+.sc{display:flex;gap:8px;margin:10px 0}.sc div{flex:1;border:2px solid var(--c);border-radius:12px;padding:8px 4px;text-align:center;font-size:14px}.sc b{display:block;font:700 30px Arial}
+#st{margin:8px 0;font-size:15px;opacity:.85;min-height:44px}#ok{height:22px;color:#6fe3a0;font-size:15px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.g button,#gate button{min-height:70px;font:600 19px Georgia,serif;color:#f1e6d0;background:#1a130c;border:2px solid #5a4a30;border-radius:14px;padding:6px}.g button:active,.nx:active{transform:scale(.97);filter:brightness(1.3)}
+h2{font:600 15px Arial;letter-spacing:.15em;opacity:.6;margin:18px 0 4px}
+.nx{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:84px;font:700 28px Arial,sans-serif;border:0;border-radius:18px;background:#d9a92f;color:#14100e;z-index:5}
+#gate{padding-top:30px}#gate input{width:100%;font:28px Arial;padding:14px;border-radius:12px;border:2px solid #5a4a30;background:#120d09;color:#fff;margin:12px 0}#gate p{color:#ff8a7a}
+</style>
+<div id="gate" hidden><h1>Пульт Хронографа</h1><p id="err"></p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><div class="g"><button id="go" style="grid-column:1/3">Войти</button></div></div>
+<div id="app" hidden>
+<div class="top"><div><h1 id="nm">Ожидание экрана…</h1><small id="sub"></small></div><i id="dot"></i></div>
+<div class="sc" id="sc"></div><div id="st"></div><div id="ok"></div>
+<h2>УРОК</h2><div class="g"><button data-c="rules">Пропустить правила</button><button data-c="mode" id="bm">Режим: Авто</button><button data-c="snd" id="bs">Звук: вкл</button></div>
+<h2 id="gh">ТЕКУЩАЯ ИГРА</h2><div class="g" id="gc"></div>
+<button class="nx" data-c="next">Следующая серия ▶</button></div>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
+let PIN=q.get("pin")||localStorage.pin||"",WS,ever=false,bad=0,S=null;
+if(q.get("pin"))localStorage.pin=PIN;
+function gate(msg){$("#gate").hidden=false;$("#app").hidden=true;$("#err").textContent=msg||""}
+function conn(){if(!PIN)return gate();
+ WS=new WebSocket((location.protocol==="https:"?"wss":"ws")+"://"+location.host+"/ws?role=pult&k="+encodeURIComponent(PIN));
+ WS.onopen=()=>{ever=true;bad=0;$("#gate").hidden=true;$("#app").hidden=false;$("#dot").className="on"};
+ WS.onclose=()=>{$("#dot").className="";if(!ever&&++bad>2){PIN="";localStorage.removeItem("pin");return gate("Неверный PIN или нет связи")}setTimeout(conn,1500)};
+ WS.onmessage=e=>{const m=JSON.parse(e.data);if(m.t==="state"){S=m.s;render()}else if(m.t==="ack"){$("#ok").textContent="✓ принято: "+(m.c||"");setTimeout(()=>$("#ok").textContent="",1500)}else if(m.t==="who"&&!m.hall){$("#st").textContent="Экран на доске не подключён. Открой сайт на компьютере с PIN."}}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function render(){const s=S;$("#nm").textContent=s.cur<0?"Заставка":`Серия ${s.cur+1} из ${s.total}: ${s.name}`;$("#sub").textContent=s.busy?"идёт переход…":"";
+ $("#sc").innerHTML=s.scores.map((v,i)=>`<div style="--c:${s.colors[i]}">${esc(s.teams[i])}<b>${v}</b></div>`).join("");$("#st").textContent=s.status||"";
+ $("#bm").textContent="Режим: "+(s.mode==="auto"?"Авто":"Ручной");$("#bs").textContent="Звук: "+(s.mute?"выкл":"вкл");
+ $("#gc").innerHTML=(s.cmds||[]).map(([c,l])=>`<button data-g="${esc(c)}">${esc(l)}</button>`).join("");$("#gh").hidden=!(s.cmds||[]).length}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="go"){PIN=$("#pin").value.trim();localStorage.pin=PIN;ever=false;bad=0;conn();return}
+ if(!WS||WS.readyState!==1)return;navigator.vibrate&&navigator.vibrate(25);
+ if(b.dataset.c)WS.send(JSON.stringify({t:"cmd",c:b.dataset.c}));else if(b.dataset.g)WS.send(JSON.stringify({t:"cmd",g:b.dataset.g}))});
+conn();
+</script>
+</html>
