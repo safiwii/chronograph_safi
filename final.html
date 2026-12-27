@@ -110,13 +110,13 @@ body{margin:0;background:#050403;color:var(--cr);font:16px/1.4 var(--sf)}
 </style>
 <div id="wrap"><div id="stage">
 <div class="bar" id="top"><span>ХРОНОГРАФ</span><span id="ttl"></span><span id="tc">00:00:00</span></div>
-<div id="pic"><div id="tmr" style="background:#e8b73a"></div><div id="main"></div>
+<div id="pic"><div id="tmr" style="background:#e8b73a"></div><div id="main"></div><canvas id="fx" width="1920" height="804" style="position:absolute;left:0;top:0;z-index:5;pointer-events:none"></canvas>
 <div id="grain"></div><div id="flick"></div><div id="dust"></div><div id="vig"></div><div id="fw"></div></div>
 <div class="bar" id="bot"><div class="r2"><span id="cl"></span><span id="sc2"></span></div></div>
 </div><div id="gate"><div><b>ФИНАЛ</b><span>КОСНИСЬ ЭКРАНА, ЧТОБЫ НАЧАТЬ</span></div></div></div>
 <div id="ctl"><p><b>Пульт (имитация).</b> Одна кнопка «Дальше» ведёт церемонию по сценарию: туман, ставки (капитаны тянут ползунки), сборка цепочки (капитаны касаются карточек), цепная реакция, три конверта, табло, тьма, победитель, лучшие дубли, титры. Во время анимаций кнопка ждёт.</p>
 <div class="gr2"><button data-a="next">Дальше ▶</button><button data-a="mute">Звук: вкл</button><button data-a="fs">На весь экран</button></div></div>
-<script src="config.js"></script>
+<script src="config.js"></script><script src="fx.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let K=1,AC,mute=false,tok=0,sel=-1,hum,sec=0;
@@ -144,6 +144,7 @@ let HIST=[];try{HIST=JSON.parse(Q.get("hist")||"[]")}catch(e){}
 const SEQ=["fog","stake","build","domino","env0","env1","env2","board","dark","win","best","credits"];
 let sq=-1,busy=false,pct=[0,0,0],stk=[0,0,0],lane=[],okc=[0,0,0],eo=[],SC0=[],rank=[],tl=0,tint,hb,resH=[];
 const tmr=v=>$("#tmr").style.display=v?"block":"none",scene=(h,c="")=>{M.className=c;M.innerHTML=h};
+const PI=Math.PI,H=804,rc=el=>{const r=el.getBoundingClientRect(),p=$("#pic").getBoundingClientRect();return[(r.left-p.left+r.width/2)/K,(r.top-p.top+r.height/2)/K]};
 const au=(k,f)=>{const p=KF.audio&&KF.audio[k];if(p&&!mute){const a=new Audio(p);a.onerror=f;a.play().catch(f)}else f()};
 const drum=()=>au("drum",()=>{for(let i=0;i<22;i++)noise(.07,{f:220,type:"lowpass",v:.1+i*.012,t:i*.075})});
 const applause=()=>au("applause",()=>{for(let i=0;i<40;i++)setTimeout(()=>noise(.12,{type:"highpass",f:1800+Math.random()*2000,v:.15}),i*90+Math.random()*60)});
@@ -153,42 +154,41 @@ const cnt=(el,a,b)=>{const t0=Date.now();(function f(){const k=Math.min(1,(Date.
 function ui(){$("#ttl").textContent="СЕРИЯ 8 ИЗ 8 · ФИНАЛ";const h=sq<7;$("#cl").textContent=["ТУМАН","ТАЙНЫЕ СТАВКИ","СБОРКА ЦЕПОЧКИ","ЦЕПНАЯ РЕАКЦИЯ","КОНВЕРТ 1","КОНВЕРТ 2","КОНВЕРТ 3","ТАБЛО","ТЬМА","ПОБЕДИТЕЛЬ","ЛУЧШИЕ ДУБЛИ","ТИТРЫ"][Math.max(0,sq)]||"";
  $("#sc2").innerHTML=ST.map((s,i)=>`<i style="background:${s[1]}"></i>${h?"???":SC[i]}`).join("")}
 async function fog(){busy=true;scene(ST.map((s,t)=>`<div class="n" style="left:${CX[t]}px;color:${s[1]}">${SC[t]}<small>${s[0]}</small></div>`).join("")+`<div id="big">ФИНАЛЬНАЯ СТАВКА</div>`);
- await W2(1500);M.classList.add("fogged");S.boom();noise(1.8,{f:400,sw:3000,v:.25});await W2(2600);$("#big").style.opacity=1;S.note(1);await W2(1500);busy=false}
+ FX.smoke(true);FX.beams([{x:960,amp:.05,sp:.4,w:.16,col:"#cfe0ff"}]);await W2(1500);M.classList.add("fogged");S.boom();FX.flash(960,300,900);noise(1.8,{f:400,sw:3000,v:.25});await W2(2600);$("#big").style.opacity=1;S.note(1);await W2(1500);busy=false}
 function upd(t){const p=pct[t]/MXP;$("#fl"+t).style.width=p*100+"%";$("#hd"+t).style.left=p*100+"%";$("#sv"+t).innerHTML=`${pct[t]}%<small>${Math.floor(SC[t]*pct[t]/100)} КАДРОВ</small>`}
 function stakeS(){pct=[0,0,0];scene(ST.map((s,t)=>`<div class="col" style="left:${CX[t]}px;--c:${s[1]}"><h3>${s[0]}</h3><div class="tr" data-t="${t}"><u id="fl${t}"></u><i id="hd${t}"></i></div><div class="sv" id="sv${t}"></div></div>`).join("")+`<div id="big2">ТАЙНАЯ СТАВКА</div>`);[0,1,2].forEach(upd);
  clearInterval(hb);hb=setInterval(()=>{const m=Math.max(...pct);if(m>0){tone(58,.2,{v:.12+.55*m/MXP,sl:34});setTimeout(()=>tone(52,.16,{v:.08+.4*m/MXP,sl:34}),170)}},750)}
-function sl(tr,e){const t=+tr.dataset.t,r=tr.getBoundingClientRect(),v=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*MXP);if(v!==pct[t]){pct[t]=v;S.tick();upd(t)}}
+function sl(tr,e){const t=+tr.dataset.t,r=tr.getBoundingClientRect(),v=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*MXP);if(v!==pct[t]){pct[t]=v;S.tick();upd(t);const h=$("#hd"+t);if(h){const c=rc(h);FX.sparks(c[0],c[1],7,"#ffd76a")}}}
 function drawL(t){const L=lane[t];$("#ln"+t).innerHTML=L.o.map((c,k)=>`<div class="lc ${L.s===k?"s":""}" data-l="${t}:${k}"><b>${k+1}</b>${KF.chain[c]}</div>`).join("")}
 function buildS(){lane=[0,1,2].map(()=>({o:[...KF.chain.keys()].sort(()=>Math.random()-.5),s:-1}));
  scene(ST.map((s,t)=>`<div class="col" style="left:${CX[t]}px;--c:${s[1]}"><h3>${s[0]}<small>СТАВКА ${stk[t]}</small></h3><div id="ln${t}"></div></div>`).join(""));[0,1,2].forEach(drawL);
  tl=KF.seconds*10;tmr(1);clearInterval(tint);tint=setInterval(()=>{tl--;$("#tmr").style.width=tl/(KF.seconds*10)*100+"%";if(tl<=100&&tl>0&&tl%10===0)S.tick();if(tl<=0){clearInterval(tint);S.bad();next()}},100)}
 async function domino(){busy=true;clearInterval(tint);tmr(0);okc=lane.map(L=>L.o.every((v,k)=>v===k));
- for(let k=0;k<KF.chain.length;k++){[0,1,2].forEach(t=>{const e=document.querySelectorAll(`#ln${t} .lc`)[k];if(e)e.classList.add(lane[t].o[k]===k?"g":"r")});tone(440*1.122**k,.3,{type:"triangle",v:.2});await W2(750)}
+ for(let k=0;k<KF.chain.length;k++){[0,1,2].forEach(t=>{const e=document.querySelectorAll(`#ln${t} .lc`)[k];if(e){const gd=lane[t].o[k]===k;e.classList.add(gd?"g":"r");const c=rc(e);if(gd)FX.burst(c[0],c[1],"#6fe3a0");else FX.embers(c[0],c[1],18)}});tone(440*1.122**k,.3,{type:"triangle",v:.2});await W2(750)}
  await W2(1500);scene(`<div id="q">Верная цепочка: каждое событие стало причиной следующего</div><div class="cards">${KF.chain.map((t,i)=>`<div class="cd nw" style="animation-delay:${i*400}ms"><b>${i+1}</b>${t}</div>`).join("")}</div>${ST.map((s,t)=>`<div class="bd" style="left:${CX[t]}px;color:${okc[t]?"#6fe3a0":"#ff6a5c"}">${s[0]}<br>${okc[t]?"ЦЕПОЧКА ВЕРНА":"ЦЕПОЧКА НАРУШЕНА"}</div>`).join("")}`);
  KF.chain.forEach((_,i)=>setTimeout(S.clap,i*400));await W2(2600);busy=false}
 async function envS(n){busy=true;if(n===0){eo=[0,1,2].sort((a,b)=>SC[a]-SC[b]);SC0=[...SC];resH=[]}const t=eo[n];
  scene(`<div id="q">Открываем конверты</div>`+eo.map((tt,i)=>`<div class="ev3 ${i===n?"cur":""}" style="left:${CX[i]}px;--c:${ST[tt][1]}"><div class="enve ${i<n?"op":""}" id="en${i}"><i></i></div><div class="bu" id="bu${i}"></div><b>${ST[tt][0]}</b><div class="rs" id="rs${i}">${resH[i]||""}</div></div>`).join(""));
  drum();await W2(1800);const e=$("#en"+n);e.classList.add("op");await W2(700);const good=okc[t],sv=stk[t];
  resH[n]=`СТАВКА ${sv}<u class="${good?"ok":"no"}" style="color:${good?"#6fe3a0":"#ff6a5c"}">${good?"ВЕРНО +"+sv:"СГОРЕЛА"}</u>`;$("#rs"+n).innerHTML=resH[n];
- $("#bu"+n).innerHTML=Array.from({length:26},()=>`<s class="pt ${good?"gd":"gr"}" style="--dx:${(Math.random()*500-250)|0}px;--dy:${(Math.random()*-300-20)|0}px"></s>`).join("");
+ {const c=rc(e);if(good){FX.burst(c[0],c[1]-20,"#e8b73a");FX.firework(c[0],160,ST[t][1]);FX.confetti(60,c[0],c[1],2.2,420);FX.shake(8,.4)}else{FX.embers(c[0],c[1],50);FX.puff(c[0],c[1]);FX.shake(5,.3)}}
  SC[t]=Math.max(0,SC[t]+(good?sv:-sv));if(good){S.ok();S.note(2)}else S.bad();await W2(2400);busy=false}
 async function boardS(){busy=true;rank=[0,1,2].sort((a,b)=>SC[b]-SC[a]);sq=7;ui();const mx=Math.max(1,...SC,...SC0);
  scene(`<div id="q">Табло возвращается</div>`+ST.map((s,t)=>`<div class="br2" style="top:${150+t*190}px;--c:${s[1]}"><span>${s[0]}</span><div class="bt"><u id="bb${t}" style="width:${SC0[t]/mx*100}%"></u></div><em id="bn${t}">${SC0[t]}</em></div>`).join(""),"fogged");
- await W2(900);M.classList.remove("fogged");await W2(700);[0,1,2].forEach(t=>{$("#bb"+t).style.width=SC[t]/mx*100+"%";cnt($("#bn"+t),SC0[t],SC[t])});for(let i=0;i<24;i++)setTimeout(S.tick,i*150);await W2(4400);busy=false}
-async function darkS(){busy=true;scene(`<div id="dk"><div class="bm" style="left:200px;animation-duration:3.1s"></div><div class="bm" style="left:860px;animation-duration:2.3s"></div><div class="bm" style="left:1500px;animation-duration:2.7s"></div></div>`);
- drum();for(let i=0;i<10;i++)setTimeout(()=>tone(70+i*8,.5,{v:.15}),i*450);await W2(5200);const w=CX[rank[0]]+20;
- document.querySelectorAll(".bm").forEach((b,i)=>{b.style.animation="none";b.style.transition="left 1.4s,transform 1.4s";b.style.left=(w+(i-1)*70)+"px";b.style.transform="none"});await W2(2600);busy=false}
+ await W2(900);M.classList.remove("fogged");await W2(700);[0,1,2].forEach(t=>{$("#bb"+t).style.width=SC[t]/mx*100+"%";cnt($("#bn"+t),SC0[t],SC[t])});for(let i=0;i<24;i++)setTimeout(S.tick,i*150);const iv=setInterval(()=>[0,1,2].forEach(t=>{const b=$("#bb"+t);if(b){const r=b.getBoundingClientRect(),p=$("#pic").getBoundingClientRect();FX.sparks((r.right-p.left)/K,(r.top-p.top+r.height/2)/K,3,ST[t][1])}}),90);await W2(4400);clearInterval(iv);busy=false}
+async function darkS(){busy=true;scene(`<div id="dk"></div>`);FX.smoke(true);FX.beams([{x:300,amp:.5,sp:1.1,ph:0,w:.1},{x:960,amp:.55,sp:.8,ph:2,w:.1},{x:1620,amp:.5,sp:1.3,ph:4,w:.1}]);
+ drum();for(let i=0;i<10;i++)setTimeout(()=>tone(70+i*8,.5,{v:.15}),i*450);await W2(5200);FX.aim(CX[rank[0]]+280);S.boom();await W2(2600);busy=false}
 async function winS(){busy=true;const t=rank[0],nm=ST[t][0].toUpperCase();
- scene(`<div class="bm" style="left:700px;animation:none;opacity:.8"></div><div id="wn" style="--c:${ST[t][1]}"><small>ПОБЕДИТЕЛЬ</small><b id="wb"></b><p>${rank.slice(1).map((x,i)=>`${i+2} МЕСТО · ${ST[x][0]} · ${SC[x]}`).join("&nbsp;&nbsp;&nbsp;&nbsp;")}</p></div>`+conf());
- drum();await W2(1700);fanfare();applause();for(let i=0;i<=nm.length;i++)setTimeout(()=>{const e=$("#wb");if(e)e.textContent=nm.slice(0,i)},i*180);await W2(nm.length*180+2500);busy=false}
+ scene(`<div id="wn" style="--c:${ST[t][1]}"><small>ПОБЕДИТЕЛЬ</small><b id="wb"></b><p>${rank.slice(1).map((x,i)=>`${i+2} МЕСТО · ${ST[x][0]} · ${SC[x]}`).join("&nbsp;&nbsp;&nbsp;&nbsp;")}</p></div>`+"");FX.reset();FX.smoke(true);FX.beams([{x:CX[t]+280,amp:0,sp:0,w:.13,col:"#ffe9b8"}]);FX.aim(CX[t]+280);
+ drum();await W2(1700);fanfare();applause();FX.flash(960,300,2400);FX.shake(16,.8);FX.confetti(220,0,H-20,1.0,1100,-PI/3);FX.confetti(220,1920,H-20,1.0,1100,-2*PI/3);FX.rain(9,26);[0,1,2,3,4,5,6,7].forEach(i=>setTimeout(()=>FX.firework(250+Math.random()*1420,160+Math.random()*220,["#e8b73a","#ff6a5c","#6fe3a0","#9ab8ff"][i%4]),i*520));const pz=setInterval(()=>FX.flash(Math.random()*1920,Math.random()*500,160+Math.random()*140),130);setTimeout(()=>clearInterval(pz),4200);for(let i=0;i<=nm.length;i++)setTimeout(()=>{const e=$("#wb");if(e)e.textContent=nm.slice(0,i)},i*180);setTimeout(()=>{FX.slow(1.4);FX.burst(960,330,ST[t][1]);S.boom()},nm.length*180);await W2(nm.length*180+2500);busy=false}
 async function bestS(){busy=true;const H=[...HIST];H[7]=SC.map((s,i)=>s-SC0[i]);let rec=null;
  const fr=C.series.map((s,i)=>{const d=H[i];if(!d)return `<div class="fr8" style="left:${40+(i%4)*470}px;top:${60+((i/4)|0)*290}px"><small>СЕРИЯ ${i+1}</small><b>${s.name}</b><em>—</em></div>`;const m=Math.max(...d),t=d.indexOf(m);if(!rec||m>rec.m)rec={m,t,i};
   return `<div class="fr8" style="left:${40+(i%4)*470}px;top:${60+((i/4)|0)*290}px"><small>СЕРИЯ ${i+1} · ${s.name}</small><b style="color:${ST[t][1]}">${ST[t][0]}</b><em>+${m}</em></div>`});
  scene(`<div id="q" style="top:-4px;font-size:40px">Лучшие дубли урока</div>${fr.join("")}<div id="rec2"></div>`);
- for(let i=0;i<fr.length;i++){await W2(600);const e=document.querySelectorAll(".fr8")[i];if(e)e.classList.add("on");S.clap()}
+ for(let i=0;i<fr.length;i++){await W2(600);const e=document.querySelectorAll(".fr8")[i];if(e){e.classList.add("on");const c=rc(e);FX.sparks(c[0],c[1],26,"#ffd76a",{sp:200})}S.clap()}
  await W2(900);$("#rec2").textContent=rec?`РЕКОРД УРОКА: «${ST[rec.t][0]}» — серия ${rec.i+1}, +${rec.m} кадров`:"Данные серий появятся, когда урок пройдёт через режиссёра";S.note(2);await W2(2500);busy=false}
-function creditsS(){scene(`<div id="cr"><h2>В ГЛАВНЫХ РОЛЯХ</h2>${rank.map(t=>`<p><b style="color:${ST[t][1]}">${ST[t][0]}</b> · ${SC[t]} кадров</p>`).join("")}<h2>РЕЖИССЁР</h2><p>${KF.director}</p><h2>ЖЮРИ</h2>${KF.jury.map(j=>`<p>${j}</p>`).join("")}<h2>ПРИ УЧАСТИИ</h2><p>${KF.thanks}</p><h2>ХРОНОГРАФ</h2><p>Тысяча лет за два часа</p></div>`)}
-async function enter(n){sq=SEQ.indexOf(n);ui();if(n==="fog")await fog();else if(n==="stake")stakeS();else if(n==="build")buildS();else if(n==="domino")await domino();else if(n.startsWith("env"))await envS(+n[3]);else if(n==="board")await boardS();else if(n==="dark")await darkS();else if(n==="win")await winS();else if(n==="best")await bestS();else creditsS();ui()}
+function creditsS(){FX.motes(true);scene(`<div id="cr"><h2>В ГЛАВНЫХ РОЛЯХ</h2>${rank.map(t=>`<p><b style="color:${ST[t][1]}">${ST[t][0]}</b> · ${SC[t]} кадров</p>`).join("")}<h2>РЕЖИССЁР</h2><p>${KF.director}</p><h2>ЖЮРИ</h2>${KF.jury.map(j=>`<p>${j}</p>`).join("")}<h2>ПРИ УЧАСТИИ</h2><p>${KF.thanks}</p><h2>ХРОНОГРАФ</h2><p>Тысяча лет за два часа</p></div>`)}
+async function enter(n){FX.reset();sq=SEQ.indexOf(n);ui();if(n==="fog")await fog();else if(n==="stake")stakeS();else if(n==="build")buildS();else if(n==="domino")await domino();else if(n.startsWith("env"))await envS(+n[3]);else if(n==="board")await boardS();else if(n==="dark")await darkS();else if(n==="win")await winS();else if(n==="best")await bestS();else creditsS();ui()}
 async function next(){if(busy||sq>=SEQ.length-1)return;const c=SEQ[sq];
  if(c==="stake"){busy=true;clearInterval(hb);stk=[0,1,2].map(t=>Math.floor(SC[t]*pct[t]/100));[0,1,2].forEach(t=>{const e=$("#sv"+t);if(e)e.innerHTML+=`<div class="stamp">СДЕЛАНО</div>`});S.clap();await W2(1500);busy=false}
  else if(c==="build"){clearInterval(tint);tmr(0)}
